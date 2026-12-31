@@ -4,7 +4,8 @@ Observatorio semanal de valuación de Ethereum. Autor: Cachafaz. Público en htt
 
 - Hablá y escribí siempre en español rioplatense, claro y técnicamente preciso.
 - La pregunta central es cuánto vale ETH según distintos criterios: razonamiento, crítica, argumentos de ambos lados y condiciones para superar a Bitcoin (el «flippening»).
-- El autor pidió sacar, y no hay que volver a poner: el gráfico de radar, la sección que discutía qué porcentaje del precio es prima, la explicación a fondo del modelo de comisiones y el tablero de límites que obligaban a revisar el análisis.
+- El autor pidió sacar, y no hay que volver a poner: el gráfico de radar, la sección que discutía qué porcentaje del precio es prima, la explicación a fondo del modelo de comisiones, el tablero de límites que obligaban a revisar el análisis, los modelos que valúan a Ethereum como negocio (flujo de comisiones y múltiplos de ingresos: con ese criterio habría que mirar igual a Bitcoin) y el registro público de cambios.
+- Criterios de redacción del autor: los programas «se ejecutan», no «se cumplen solos»; valuar la red y el valor resultante de ETH es «difícil», no «nadie sabe»; ETH se compara más con petróleo digital que con oro digital; se destaca la independencia de bancos, gobiernos, fronteras y regulaciones opresivas; hasta 2021 se la criticaba por cara y poco expandible, las L2 lo resolvieron en buena parte y ahora se cuestiona que genera pocas comisiones.
 - Nunca inventes datos ni fechas. No des recomendaciones de inversión ni precios objetivo.
 
 ## Publicación
@@ -29,10 +30,10 @@ El lector elige **básico** (divulgación, palabras de todos los días, sin jerg
 ### Datos
 
 - `const DATA` está entre los comentarios `DATOS: la actualización semanal edita solo este bloque` y `fin de los datos`. La actualización semanal no sale de ahí.
-- `DATA.base` alimenta los modelos con `calc` (`dcf`, `defi`, `seg`, `oro`), las calculadoras, el flippening y las cifras `{clave}`. Los modelos con `fijo: [mínimo, central, máximo]` **no** se recalculan.
+- `DATA.base` alimenta los modelos con `calc` (`defi`, `seg`, `oro`), las calculadoras, el flippening y las cifras `{clave}`. Los modelos con `fijo: [mínimo, central, máximo]` **no** se recalculan.
 - `DATA.base` y `DATA.tendencias` repiten algunas cifras (precio, relación con BTC, comisiones, staking) y nada las sincroniza: cambialas juntas.
 - Unidades de `base`: `precio` y `btc` en USD; `comEth` en ETH por día, solo de la red principal; `defi`, `seguros` y `oro` en miles de millones de USD.
-- Las `{clave}` se calculan en el mapa `K`. Funcionan en el HTML fijo de `<main>` y en los textos de `modelos`, `optimistas`, `pesimistas`, `condiciones` y `tendencias.q` (no en títulos). En `novedades`, `agenda` y `cambios` se verían literales. No las reemplaces por números.
+- Las `{clave}` se calculan en el mapa `K`. Funcionan en el HTML fijo de `<main>` y en los textos de `modelos`, `optimistas`, `pesimistas`, `condiciones` y `tendencias.q` (no en títulos). En `novedades` y `agenda` se verían literales. No las reemplaces por números.
 - Los textos de `DATA` se escapan: el HTML adentro no funciona.
 - `tendencias`: `h` es la historia (`['AAAA-MM', valor]`, un solo punto por mes) y su último punto es el dato que se muestra. `fav` indica si que suba ayuda (1) o perjudica (-1) al valor de ETH, o si tiene efectos opuestos (0). La variación se calcula sola contra el punto más cercano a doce meses antes.
 - Hay cifras escritas a mano que envejecen: fuera de `DATA`, el 62% sobre el máximo histórico (sección `#flip`, «Los tres caminos»), y dentro, el 28% frente al costo promedio y las caídas anuales que mencionan los textos. Si quedan viejas, corregí las de `DATA` y avisá por las otras.
@@ -44,7 +45,7 @@ Diseño: hermano de observatoriosingularidad.dev.ar y capitan.dev.ar. Bricolage 
 
 **Hechos: se actualizan sin pedir permiso**, con fecha y fuente: `base`, `tendencias` (valores y fuentes), `novedades`, `agenda`, `actualizado`, y cifras observadas que quedaron viejas dentro de los textos.
 
-**Juicios: solo con aprobación del autor**: supuestos y rangos de los modelos, el signo `fav`, puntajes, razonamientos, críticas, argumentos, condiciones y lecturas. Si un dato los pone en duda, proponé qué cambiarías, por qué y con qué fuente. Lo aprobado se anota en `cambios` (`{f, t, x}`, lo más nuevo primero).
+**Juicios: solo con aprobación del autor**: supuestos y rangos de los modelos, el signo `fav`, puntajes, razonamientos, críticas, argumentos, condiciones y lecturas. Si un dato los pone en duda, proponé qué cambiarías, por qué y con qué fuente. Lo aprobado se anota en `CAMBIOS.md`, lo más nuevo primero; no se muestra en la página.
 
 ## Actualización semanal (lunes)
 
