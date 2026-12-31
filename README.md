@@ -1,6 +1,6 @@
 # Ethereum Radar
 
-Observatorio semanal de valuación de Ethereum: nueve modelos con su razonamiento y su crítica, argumentos optimistas y pesimistas, y las condiciones para que ETH supere a Bitcoin.
+Observatorio semanal de valuación de Ethereum: nueve modelos con su razonamiento y su crítica, argumentos optimistas y pesimistas, la evolución de cada dato y las condiciones para que ETH supere a Bitcoin. Se puede leer en dos niveles, básico y especializado.
 
 Autor: Cachafaz. Hecho en Buenos Aires, Argentina.
 
@@ -10,7 +10,10 @@ Publicado en https://ethereumradar.dev.ar con GitHub Pages. Todos los datos de l
 
 - Se edita solo el bloque entre `DATOS: la actualización semanal edita solo este bloque` y `fin de los datos`.
 - `base` alimenta los modelos automáticos, el flujo descontado, las calculadoras y el flippening: al cambiarla se recalcula todo, incluso las cifras del texto escritas como `{clave}`.
-- En `indicadores`, el valor anterior pasa a `ant` y el nuevo a `v`, con su fecha y su fuente. Si no hay dato nuevo, no se toca nada.
-- Los supuestos, los límites (`lo`, `hi`), los puntajes, los argumentos y las condiciones son juicios: se cambian solo con revisión humana y se anotan en `cambios`.
+- En `tendencias`, el dato nuevo se agrega al final de la historia `h`, con su fecha y su fuente. Si no hay dato nuevo, no se toca nada.
+- Un texto puede ser igual para los dos niveles o llevar dos versiones: `['básico', 'especializado']`.
+- Los supuestos, los puntajes, los argumentos y las condiciones son juicios: se cambian solo con revisión humana y se anotan en `cambios`.
+
+La guía completa está en `CLAUDE.md`.
 
 No es asesoramiento financiero.

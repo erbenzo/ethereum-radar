@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethereum Radar</title>
-<meta name="claude:search" content="Observatorio semanal de valuación de Ethereum: nueve modelos con fórmula, razonamiento y crítica, sensibilidad del flujo descontado, calculadoras, argumentos optimistas y pesimistas, condiciones para superar a Bitcoin (flippening) y tablero de datos. Portada ilustrada de Puerto Madero, en azul noche, celeste y coral.">
+<meta name="claude:search" content="Observatorio semanal de valuación de Ethereum en dos niveles, básico y especializado: nueve modelos con razonamiento y crítica, evolución de los indicadores, calculadora, argumentos optimistas y pesimistas, condiciones para superar a Bitcoin (flippening) y tablero de datos. Portada ilustrada de Puerto Madero, en azul noche, celeste y coral.">
 <meta name="description" content="Cuánto vale ETH según nueve modelos, con sus razonamientos y críticas, los argumentos a favor y en contra, y qué haría falta para que supere a Bitcoin.">
 <meta name="author" content="Cachafaz">
 <meta name="theme-color" content="#0b2438">
@@ -16,6 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+{ let n = null; try { n = new URLSearchParams(location.search).get('nivel') || localStorage.getItem('nivel'); } catch (_) { /* sin almacenamiento */ }
+document.documentElement.dataset.nivel = n === 'especializado' ? n : 'basico'; }
+</script>
 <style>
 /* Hermano del Observatorio de la Singularidad y del Capitán RioPla.
    IDEA    un radar costero en Puerto Madero que detecta a Ethereum al amanecer
@@ -50,19 +54,21 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 /* portada */
 .top{position:absolute;inset:0 0 auto;z-index:2;padding:18px max(5vw,16px,(100vw - 1240px)/2)}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:#fff;font-weight:600;text-decoration:none}
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0b2438 0%,#14496a 38%,#4b8ea6 62%,#f0b48c 84%,#f9d7a4 100%)}
-.htxt{position:relative;z-index:1;padding:calc(64px + clamp(6px,2.5vh,36px)) max(5vw,16px,(100vw - 1240px)/2) 0}
-.hero h1{font-size:clamp(34px,min(5.6vw,8.4vh),78px);max-width:14ch}
-.hero .lead{color:#e4f2f8;margin-top:16px;max-width:48ch}
-.hoy{font-size:clamp(17px,1.7vw,20px);font-weight:600;margin:14px 0 0;max-width:46ch}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0b2438 0%,#14496a 38%,#4b8ea6 62%,#f0b48c 84%,#f9d7a4 100%);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,36,56,.82) 0,rgba(11,36,56,.6) 34%,transparent 62%)}
+.htxt{position:relative;z-index:1;padding:clamp(66px,11vh,120px) max(5vw,16px,(100vw - 1240px)/2) 28px}
+.hero h1{font-size:clamp(34px,min(5vw,9vh),76px);max-width:11ch}
+.hero .lead{color:#e4f2f8;margin-top:14px;max-width:44ch}
+.hoy{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin:12px 0 0;max-width:44ch}
 .hoy b{color:#ffd159}
-.stamp{font-size:15px;color:#fff;margin:8px 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none}
-.b1{background:var(--sol);color:#0d2536}.b1:hover{background:#ffc93a}
-.b2{border:2px solid #fff;color:#fff;background:rgba(11,36,56,.45)}.b2:hover{background:rgba(11,36,56,.7)}
-.escena{display:block;overflow:visible;width:100%;height:clamp(420px,38vw,620px);margin-top:clamp(-430px,-25vw,-190px)}
-@media(max-width:860px){.escena{height:270px;margin-top:0}.hero .htxt{padding-top:72px}.btn{padding:0 18px;font-size:16px}}
+.stamp{font-size:15px;color:#fff;margin:14px 0 0}
+.eleg{margin-top:20px;max-width:560px}.eleg>b{display:block;margin-bottom:8px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops button{font:inherit;text-align:left;cursor:pointer;color:#fff;background:rgba(11,36,56,.72);border:2px solid #8fd0ea;border-radius:16px;padding:10px 16px;line-height:1.35}
+.ops button b{display:block;font-family:var(--disp);font-size:20px}.ops button span{font-size:15px}
+.ops button[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:#0d2536}.ops button:hover{border-color:#fff}
+.escena{position:absolute;overflow:visible;right:0;bottom:0;width:100%;height:82%}
+@media(max-width:860px){.hero::after{display:none}.escena{position:static;flex:1 1 100px;height:100px;min-height:100px}.htxt{padding-top:66px;padding-bottom:14px}.hero .lead{font-size:17px;line-height:1.45;margin-top:10px}.hoy{margin-top:8px;line-height:1.4}.eleg{margin-top:14px}.ops button{padding:8px 12px;border-radius:14px}.ops button b{font-size:18px}.ops button span{font-size:14px}.stamp{margin-top:10px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.gira{animation:gira 9s linear infinite}.onda{animation:onda 5s ease-out infinite}.barco{animation:mece 5s ease-in-out infinite alternate}}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes onda{0%{opacity:.7}100%{opacity:.15}}
@@ -76,22 +82,33 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .idx nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none;border-top:1px solid var(--rule)}
 .idx nav a:first-child{border:0}.idx nav a:hover{color:var(--sky)}
 
+/* nivel de lectura */
+[data-nivel=basico] .esp,[data-nivel=especializado] .bas{display:none!important}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{font:600 15px/1 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nf{position:fixed;top:14px;right:calc(max(2vw,12px) + 118px);z-index:19}.nf[hidden]{display:none}.nf button[aria-pressed=true]{background:var(--sol);color:#0d2536}
+@media(max-width:420px){.nf button{padding:0 10px;font-size:14px}}
+
 /* análisis */
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
-.kp div{border-top:2px solid var(--sky);padding-top:12px}.kp b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em}.kp span{color:var(--soft);font-size:16px;line-height:1.45;display:block}
-.pila{display:flex;height:58px;border-radius:12px;overflow:hidden;margin-top:28px;font-weight:700}.pila i{font-style:normal;display:flex;align-items:center;padding:0 16px;background:#8fd0ea;color:#0b2438}.pila i:first-child{background:#ff8a6b;padding:0;min-width:6px}
-.md{padding:28px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:14px clamp(24px,4vw,60px)}
-.md h3{font-size:24px}.md .r{font-family:var(--disp);font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.03em;color:var(--sky)}.md.bajo .r{color:var(--hot)}
-.md .fx{font-size:15px;background:var(--bg2);border-radius:10px;padding:10px 14px;margin:12px 0 0;overflow-wrap:anywhere}
-.md h4,.arg h4{font-size:16px;margin:0 0 2px;color:var(--sky)}.md .no h4{color:var(--hot)}.md p{margin-bottom:14px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:12px}.cab h3{margin:0}
+.ley{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--soft);margin-bottom:12px}.ley>span{display:inline-flex;align-items:center;gap:8px}.ley i{width:14px;height:14px;border-radius:4px;flex:none}
+.gh{font-size:28px;font-weight:800;margin:40px 0 14px}
+.md{padding:26px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:14px clamp(24px,4vw,60px)}
+.md h3{font-size:24px}.md .r{font-family:var(--disp);font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.03em;color:var(--g)}
+.md .dif{font-weight:600;margin:4px 0 0}
+.md .fx{font-size:15px;background:var(--bg2);border-radius:10px;padding:10px 14px;margin:0;overflow-wrap:anywhere}
+.md h4{font-size:16px;margin:0 0 2px;color:var(--sky)}.md .no h4{color:var(--hot)}.md p{margin-bottom:14px}
+.gr{stroke:var(--rule);stroke-width:1;fill:none}.gM{stroke:var(--soft);stroke-opacity:.55;stroke-width:1;fill:none}.gI{stroke:var(--ink);stroke-width:2;fill:none}.tx{fill:var(--soft)}.ti{fill:var(--ink)}
+.tds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.td svg{display:block;width:100%;margin:6px 0 12px}.td p{margin:0 0 8px;font-size:16px}.td p:last-child{margin:0;font-size:14px}.td h3{margin-bottom:4px}.td .mid{margin:0;color:var(--ink)}.td .mid small{font:600 16px/1.2 "Source Sans 3",sans-serif;letter-spacing:0;color:var(--soft)}.td .te{font-weight:700}.td .te span{font-weight:400;color:var(--soft)}
+@media(max-width:1000px){.tds{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.tds{grid-template-columns:minmax(0,1fr)}}
 .tb{overflow-x:auto}.tb table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}.tb th,.tb td{padding:10px 12px;text-align:right;border-top:1px solid var(--rule);vertical-align:top}.tb tr>:first-child{text-align:left;padding-left:0}.tb th{font-size:14px;color:var(--soft);font-weight:600}.tb thead th{border:0}.tb.tx td,.tb.tx th{text-align:left}.cond li:last-child:nth-child(odd){grid-column:1/-1}
-.heat td{text-align:center;font-weight:700}.heat td:first-child{font-weight:600;white-space:nowrap}.heat th{text-align:center}
 .calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:16px;margin-top:14px}.calc output{font-family:var(--disp);font-weight:700}.calc input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--hot)}
 .res{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}.res b{font-family:var(--disp);font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;letter-spacing:-.03em;display:block;color:var(--hot);margin-bottom:6px}.res p{margin:0}
 .arg{padding:18px 0;border-top:1px solid var(--rule)}.arg:first-of-type{border-top:0}.arg p{margin:0 0 8px;font-size:16px}.arg h3{margin-bottom:6px}.arg .c{color:var(--soft)}.arg .c b{color:var(--ink)}.pes>h3,.pes .arg h3{color:var(--hot)}.opt>h3,.opt .arg h3{color:var(--sky)}
 .lado{font-size:28px;font-weight:800}
 .cond{counter-reset:c;list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cond li{background:var(--panel);border-radius:18px;padding:20px 22px}.cond p{margin:0 0 8px;font-size:16px}.cond p:last-child{margin:0;color:var(--soft)}
-@media(max-width:860px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.md,.cond{grid-template-columns:minmax(0,1fr)}.tb table{font-size:14px}.tb th,.tb td{padding:9px 6px}}
+@media(max-width:860px){.md,.cond{grid-template-columns:minmax(0,1fr)}.tb table{font-size:14px}.tb th,.tb td{padding:9px 6px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-top:1px solid var(--rule)}.stack td,.stack tr>:first-child{display:block;border:0;padding:2px 0;text-align:left}.stack tr>:first-child{font-weight:700;font-size:16px}.stack td[data-l]::before{content:attr(data-l) ': ';color:var(--soft)}}
 
 /* novedades y agenda */
@@ -134,17 +151,18 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 </head>
 <body>
 <header class="top"><a class="brand" href="#inicio"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#8fd0ea"/><path d="M12 4l5 8-5 3-5-3z" fill="#8fd0ea"/><path d="M12 17l5-3-5 6-5-6z" fill="#f6b40e"/></svg>Ethereum Radar</a></header>
+<div class="nf noche" id="nf" hidden><div class="seg" role="group" aria-label="Nivel de lectura"><button type="button" data-pone="basico">Básico</button><button type="button" data-pone="especializado">Especializado</button></div></div>
 <details class="idx noche" id="idx"><summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h10" stroke="#8fd0ea" stroke-width="1.8" stroke-linecap="round"/></svg>Índice</summary>
-<nav aria-label="Secciones"><a href="#tesis">La lectura</a><a href="#valor">Nueve modelos</a><a href="#dcf">El modelo de comisiones, a fondo</a><a href="#usuarios">Usuarios, Bitcoin y precio</a><a href="#brecha">Uso sin ingresos</a><a href="#debate">Optimistas y pesimistas</a><a href="#flip">El flippening</a><a href="#tablero">Tablero semanal</a><a href="#ultimo">Lo último y lo que viene</a><a href="#promesas">Las promesas</a><a href="#metodo">Cómo trabajamos</a></nav></details>
+<nav aria-label="Secciones"><a href="#valor">Los nueve modelos</a><a href="#usuarios">Usuarios y precio</a><a href="#brecha">Uso e ingresos</a><a href="#debate">Optimistas y pesimistas</a><a href="#flip">¿Puede superar a Bitcoin?</a><a href="#tendencias">Hacia dónde va cada dato</a><a href="#ultimo">Lo último y lo que viene</a><a href="#promesas">Las promesas</a><a href="#metodo">Cómo trabajamos</a></nav></details>
 
 <main>
 <section class="hero" id="inicio">
   <div class="htxt">
     <h1>¿Cuánto vale Ethereum?</h1>
-    <p class="lead">Nueve modelos de valuación con sus supuestos y sus puntos débiles, los mejores argumentos de cada lado y lo que haría falta para superar a Bitcoin. Se actualiza cada semana desde Buenos Aires.</p>
+    <p class="lead"><span class="bas">Nueve maneras de ponerle precio a ETH, su moneda, explicadas sin vueltas y con sus puntos débiles.</span><span class="esp">Nueve modelos de valuación de ETH con sus supuestos, su especificación y sus límites empíricos.</span></p>
     <p class="hoy" id="hoy"></p>
+    <div class="eleg" id="nh" role="group" aria-label="Nivel de lectura"><b>Elegí cómo leerlo</b><div class="ops"><button type="button" data-pone="basico"><b>Básico</b><span>Con palabras de todos los días</span></button><button type="button" data-pone="especializado"><b>Especializado</b><span>Con fórmulas y estadística</span></button></div></div>
     <p class="stamp" id="stamp"></p>
-    <div class="btns"><a class="btn b1" href="#valor">Ver los modelos</a><a class="btn b2" href="#flip">El flippening</a></div>
   </div>
   <svg class="escena" viewBox="0 0 1440 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
@@ -191,107 +209,92 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
   </svg>
 </section>
 
-<section class="band noche" id="tesis"><div class="wrap">
-  <h2>El {prima}% del precio es una prima, no ingresos</h2>
-  <p class="lead">Con las comisiones de hoy, creciendo 20% anual durante diez años, un ETH justificaría USD {dcf}. El mercado paga USD {precio}. Toda la discusión sobre el valor de ETH es sobre esa diferencia.</p>
-  <div class="pila" role="img" aria-label="USD {dcf} del precio salen de comisiones y USD {resto} son prima"><i style="width:{pdcf}%"></i><i style="flex:1">USD {resto} de prima</i></div>
-  <p class="small" style="margin-top:8px">En coral, los USD {dcf} que explican las comisiones en el caso central.</p>
-  <div class="kp" id="kp"></div>
-  <div class="two">
-    <div><h3>Qué puede haber en esa prima</h3><p>Tres cosas distintas, que conviene no mezclar. <b>Dinero:</b> gente que guarda ETH como guarda oro o bitcoin. <b>Garantía:</b> ETH que hace falta para asegurar la red y respaldar préstamos. <b>Opción:</b> la posibilidad de que algún día la red vuelva a cobrar caro.</p></div>
-    <div><h3>Nuestra lectura</h3><p>Como empresa, ETH está muy caro. Como dinero o garantía, el precio es defendible, pero ningún modelo de ese grupo lo demuestra: todos suponen la prima que intentan explicar. Por eso comparamos supuestos y no publicamos un precio objetivo.</p></div>
-  </div>
-</div></section>
-
 <section class="band luz" id="valor"><div class="wrap">
-  <h2>Nueve formas de valuar ETH</h2>
-  <p class="lead">Los resultados van de decenas a miles de dólares. No es falta de precisión: cada modelo responde una pregunta distinta sobre qué es ETH.</p>
-  <div class="card plot" style="margin-top:26px"><div id="mod"></div></div>
-  <p class="small" style="margin-top:14px">USD por ETH, escala logarítmica. El punto es el caso central y la línea, el rango. En coral, los modelos basados en ingresos.</p>
-  <div id="mds" style="margin-top:34px"></div>
+  <h2><span class="bas">Nueve maneras de ponerle precio</span><span class="esp">Nueve modelos de valuación</span></h2>
+  <p class="lead bas">Nadie sabe cuánto vale ETH con certeza, porque no hay acuerdo sobre qué es: ¿un negocio, una red, una especie de oro? Cada respuesta lleva a un número distinto.</p>
+  <p class="lead esp">Los modelos se agrupan según la hipótesis sobre la naturaleza del activo: flujo de ingresos, efecto de red, activo monetario o referencia de mercado. La dispersión refleja supuestos incompatibles, no error de medición.</p>
+  <div class="card plot" style="margin-top:26px">
+    <div class="cab"><h3><span class="bas">Cuánto valdría un ETH según cada idea</span><span class="esp">Valor teórico por ETH: estimación central y rango</span></h3>
+    <div class="seg" role="group" aria-label="Escala del gráfico"><button type="button" data-escala="lin">Escala común</button><button type="button" data-escala="log">Escala logarítmica</button></div></div>
+    <div id="mod"></div>
+    <p class="small" style="margin:10px 0 0"><span class="bas">En dólares. El punto es el resultado principal y la barra clara muestra cuánto cambia si se modifican los supuestos. La línea punteada es el precio de hoy.</span><span class="esp">USD por ETH. Punto: caso central. Banda: rango de supuestos, no intervalo de confianza. Línea punteada: precio de mercado.</span> <span id="escn"></span></p>
+  </div>
+  <div id="mds"></div>
+  <div class="card" style="margin-top:34px"><h3><span class="bas">Entonces, ¿está caro o barato?</span><span class="esp">Lectura de conjunto</span></h3>
+    <p class="bas" style="margin:0">Depende de qué creas que es ETH. Si lo mirás como un negocio, está muy caro. Si lo mirás como dinero digital, el precio puede tener sentido, pero nadie puede demostrarlo con una cuenta. Por eso mostramos todas las respuestas y no elegimos una.</p>
+    <p class="esp" style="margin:0">Los dos modelos basados en ingresos quedan entre {bajo2}% y {bajo1}% por debajo del mercado. Los demás se acercan al precio o lo superan, pero dependen de un parámetro no observable (múltiplo, cobertura, cuota del oro) o usan el propio precio como insumo. Ninguno identifica un valor fundamental de forma independiente, así que no publicamos un precio objetivo.</p></div>
 </div></section>
 
-<section class="band noche" id="dcf"><div class="wrap">
-  <h2>El modelo de comisiones, a fondo</h2>
-  <p class="lead">Es el único que parte de dinero que alguien paga de verdad. También es el más sensible: cambiar el crecimiento supuesto mueve el resultado cientos de veces.</p>
+<section class="band noche" id="usuarios"><div class="wrap">
+  <h2><span class="bas">¿Más gente usándolo significa más precio?</span><span class="esp">Ley de Metcalfe: un ajuste que se pierde desde 2022</span></h2>
+  <p class="lead bas">Un solo teléfono no sirve para nada; con millones, la red vale muchísimo. Esa idea se llama ley de Metcalfe. Si explicara el precio de ETH, todas las barras de abajo estarían pegadas a la línea del medio.</p>
+  <p class="lead esp">Se estima ln(capitalización) = 3,24 + 1,71 · ln(direcciones activas) con 113 meses de datos, de enero de 2017 a mayo de 2026. El R² es 0,70 en toda la muestra y 0,15 desde 2022.</p>
+  <div class="card plot" style="margin-top:26px"><h3><span class="bas">Cuánto se alejó el precio de lo que sugieren sus usuarios</span><span class="esp">Desvío del precio respecto del modelo (precio ÷ valor ajustado)</span></h3>
+    <div class="ley"><span><i style="background:var(--hot)"></i><span class="bas">Más caro de lo que sugieren los usuarios</span><span class="esp">Precio superior al ajustado</span></span><span><i style="background:var(--sky)"></i><span class="bas">Más barato</span><span class="esp">Precio inferior al ajustado</span></span></div>
+    <div id="met"></div>
+    <p class="small" style="margin:10px 0 0"><span class="bas">Cada barra es un trimestre. Hacia arriba, el precio era mayor que lo que sugería la cantidad de usuarios; hacia abajo, menor. Cuanto más larga, más lejos estaba. Datos hasta mayo de 2026.</span><span class="esp">Promedios trimestrales, eje logarítmico. Los residuos tienen rachas largas del mismo signo: el error está autocorrelacionado. Coin Metrics, cálculo propio.</span></p></div>
+  <div class="bas two">
+    <div><h3>Qué se ve</h3><p>El precio pasó años muy por debajo y después años muy por encima de lo que sugerían los usuarios. A fines de 2021 costaba dos veces y media ese valor; a principios de 2026, bastante menos.</p><p>La cantidad de gente importa a la larga, pero no sirve para saber si hoy está caro o barato.</p></div>
+    <div><h3>Entonces, ¿qué lo mueve?</h3><p>Sobre todo, bitcoin. De todo lo que probamos, es lo que mejor acompaña las subas y bajas de ETH mes a mes.</p><div class="bars r2"></div><p class="small" style="margin-top:12px">Qué parte de los movimientos mensuales de ETH coincide con cada dato, desde 2022. Se miden por separado y no suman 100.</p></div>
+  </div>
+  <div class="esp two">
+    <div class="card plot"><h3>Direcciones activas y capitalización, por mes</h3>
+      <div class="ley"><span><i style="background:var(--sky)"></i>2017 a 2021 (R² 0,68)</span><span><i style="background:var(--sol)"></i>2022 a 2026 (R² 0,15)</span></div>
+      <div id="nube"></div><p class="small" style="margin:10px 0 0">Doble escala logarítmica. Línea: ajuste de toda la muestra. La elasticidad estimada baja de 1,36 en el primer tramo a 0,63 en el segundo.</p></div>
+    <div><h3>Poder explicativo sobre variaciones mensuales</h3><div class="bars r2"></div><p class="small" style="margin-top:12px">R² de regresiones univariadas en diferencias logarítmicas de la capitalización de ETH, 2022 a mayo de 2026.</p>
+      <h3 style="margin-top:24px">Controles que no supera</h3>
+      <p><b>Fuera de muestra:</b> estimado hasta 2021, el error absoluto mediano posterior es 67%.</p>
+      <p><b>Cointegración:</b> no se rechaza su ausencia (p = 0,66); el R² en niveles puede ser espurio.</p>
+      <p><b>Medición:</b> el valor central va de USD 827 con direcciones de DefiLlama a más de 4.200 con las de Coin Metrics.</p>
+      <p><b>Factor común:</b> desde 2022, la beta semanal frente a BTC es 1,14, con volatilidades anuales de 70% y 51%.</p></div>
+  </div>
+</div></section>
+
+<section class="band luz" id="brecha"><div class="wrap">
+  <h2><span class="bas">Se usa más que nunca, pero cobra poquísimo</span><span class="esp">Divergencia entre actividad e ingresos</span></h2>
+  <p class="lead"><span class="bas">En 2026 Ethereum procesó 69% más operaciones por día que en 2021 y cobró 98% menos. Por eso los modelos que lo miran como negocio dan tan bajo.</span><span class="esp">Entre 2021 y 2026 las transacciones diarias de L1 crecieron 69% y las comisiones en dólares cayeron 98%. Esa divergencia determina el resultado de los modelos de ingresos.</span></p>
+  <div class="two"><figure class="ch"><figcaption><span class="bas">Operaciones por día, en miles</span><span class="esp">Transacciones diarias en L1, en miles</span></figcaption><div class="cols" id="c1"></div></figure>
+  <figure class="ch" style="margin-top:0"><figcaption><span class="bas">Lo que cobró por día, en millones de dólares</span><span class="esp">Comisiones diarias en L1, en millones de USD</span></figcaption><div class="cols" id="c2"></div></figure></div>
+  <p class="small" style="margin-top:14px">Promedios anuales. 2017 a 2025: cálculo propio con Coin Metrics. 2026: DropsTab, al 15 de diciembre.</p>
   <div class="two">
-    <div><h3>Valor por ETH según crecimiento y descuento</h3><div class="tb heat" id="heat"></div>
-    <p class="small" style="margin-top:12px">USD por ETH. Columnas: crecimiento anual de las comisiones durante diez años. Filas: tasa de descuento, lo que el inversor exige ganar por año. Después, 3% perpetuo. En dorado, los casos que alcanzan el precio actual.</p>
-    <h3 style="margin-top:26px">Leído al revés</h3><p>Para justificar el precio solo con ingresos, las comisiones tienen que crecer <b>{ginv}% por año durante diez años</b>, hasta USD {fin} mil millones anuales. El récord, el de 2021, fue de USD 9,9 mil millones, y duró un año.</p></div>
-    <div class="card calc"><h3>Probá tus supuestos</h3>
-      <label for="cg">Crecimiento anual, 10 años<output id="og"></output><input type="range" id="cg" min="-20" max="120" value="20" step="5"></label>
-      <label for="cr">Tasa de descuento<output id="or"></output><input type="range" id="cr" min="7" max="25" value="12" step="1"></label>
-      <label for="ct">Crecimiento perpetuo posterior<output id="ot"></output><input type="range" id="ct" min="0" max="5" value="3" step="0.5"></label>
-      <label for="cl">Parte de lo que cobran las L2 que llega a Ethereum<output id="ol"></output><input type="range" id="cl" min="1" max="100" value="1" step="1"></label>
-      <div class="res" aria-live="polite"><b id="cv"></b><p id="cx"></p></div></div>
-  </div>
-  <div class="three">
-    <div><h3>Que las L2 paguen más no alcanza</h3><p>Las segundas capas cobran unos USD {l2} millones por año en total. Si entregaran el 100%, el valor central pasaría de USD {dcf} a USD {dcfl2}. El problema no es solo el reparto: el conjunto cobra poco.</p></div>
-    <div><h3>El valor está en el final</h3><p>En el caso central, {vt}% del resultado viene de lo que pasa después del año diez, el tramo que nadie puede pronosticar.</p></div>
-    <div><h3>El rendimiento no es un dividendo</h3><p>El staking paga 2,41%, pero casi todo es moneda nueva: transfiere valor de quien no participa a quien sí. Sumarlo a las comisiones contaría como ingreso lo que es dilución.</p></div>
+    <div><h3>Por qué pasa</h3><p class="bas">La comisión se parece al precio de un lugar en una autopista. Si se agregan carriles más rápido de lo que llegan los autos, el peaje baja aunque pasen más autos que nunca. Además, más de 90% de las operaciones se mudó a redes auxiliares más baratas, las «segundas capas», que le devuelven a Ethereum 1,4% de lo que cobran.</p><p class="esp">La comisión es el precio de un recurso escaso, el gas por bloque. Con capacidad que crece más que la demanda, el precio marginal tiende a cero aunque el volumen sea récord. Las L2 concentran más de 90% de las transacciones y transfieren a L1 1,4% de sus ingresos.</p></div>
+    <div><h3><span class="bas">La próxima prueba: 26 de enero</span><span class="esp">Glamsterdam como experimento natural</span></h3><p class="bas">Ese día llega Glamsterdam, una actualización que le dará a Ethereum más lugar para operaciones. Si llega mucha gente nueva, puede cobrar más en total. Si no, cobrará todavía menos. Lo vamos a medir.</p><p class="esp">La actualización del 26 de enero apunta a llevar gradualmente el límite de 60 a 200 millones de gas por bloque. Con 3,3 veces más capacidad, los ingresos crecen solo si la elasticidad de la demanda respecto del precio supera 1 en valor absoluto. Compararemos 30 días antes y después.</p></div>
   </div>
 </div></section>
 
-<section class="band luz" id="usuarios"><div class="wrap">
-  <h2>Los usuarios dejaron de explicar el precio. Bitcoin, no</h2>
-  <p class="lead">La ley de Metcalfe dice que una red vale más cuanta más gente la usa. La pusimos a prueba con 113 meses de datos y falla en cuatro controles.</p>
-  <div class="card plot noche" style="margin-top:26px"><div id="met"></div></div>
-  <p class="small" style="margin-top:14px">USD por ETH, promedio trimestral, escala logarítmica. ln(capitalización) = 3,24 + 1,71 · ln(direcciones activas). Coin Metrics, enero de 2017 a mayo de 2026.</p>
-  <div class="two">
-    <div><h3>Qué parte de los movimientos mensuales explica cada variable</h3><div class="bars" id="r2"></div><p class="small" style="margin-top:12px">R² de variaciones logarítmicas mensuales de la capitalización de ETH, 2022 a mayo de 2026. Una variable por vez.</p></div>
-    <div><h3>Los cuatro controles</h3>
-      <p><b>Estabilidad.</b> El ajuste cae de 0,70 en todo el período a 0,15 desde 2022 y a 0,01 desde 2024.</p>
-      <p><b>Predicción.</b> Estimado solo con datos hasta 2021 y aplicado a lo que vino después, el error mediano es de 67%.</p>
-      <p><b>Relación de fondo.</b> No se detecta cointegración (p = 0,66): las dos series pueden haber subido juntas sin estar atadas.</p>
-      <p><b>Medición.</b> El mismo modelo da USD 827 con las direcciones de DefiLlama y más de 4.200 con las de Coin Metrics.</p></div>
-  </div>
-  <p class="lead" style="margin-top:26px">A corto plazo, ETH se comporta como una apuesta amplificada a Bitcoin. Desde 2022, por cada 1% que se mueve bitcoin en una semana, ETH se mueve 1,14% en promedio, con una volatilidad anual de 70% contra 51%.</p>
-</div></section>
-
-<section class="band noche" id="brecha"><div class="wrap">
-  <h2>Más uso que nunca, casi sin ingresos</h2>
-  <p class="lead">En 2026 la red procesó 69% más transacciones por día que en 2021 y cobró 98% menos en dólares.</p>
-  <div class="two"><figure class="ch"><figcaption>Transacciones por día en la red principal, en miles</figcaption><div class="cols" id="c1"></div></figure>
-  <figure class="ch" style="margin-top:0"><figcaption>Comisiones por día, en millones de USD</figcaption><div class="cols" id="c2"></div></figure></div>
-  <p class="small" style="margin-top:14px">Promedios anuales. 2017 a 2025: cálculo propio con Coin Metrics. 2026: DropsTab, al 15 de diciembre. Dentro de 2026 las comisiones subieron, de 134 a 286 ETH por día.</p>
-  <div class="two">
-    <div><h3>Por qué pasa</h3><p>La comisión es el precio de un lugar escaso en el bloque. Cuando la capacidad crece más que la demanda, ese precio tiende a cero aunque el uso sea récord. Las segundas capas (L2) llevaron afuera más de 90% de las transacciones y devuelven 1,4% de lo que cobran.</p></div>
-    <div><h3>Por qué Glamsterdam es la prueba clave</h3><p>La actualización del 26 de enero apunta a pasar, de forma gradual, de 60 a 200 millones de gas por bloque. Con 3,3 veces más capacidad, los ingresos solo crecen si el uso aumenta más de lo que baja el precio. Si no, la brecha se agranda.</p></div>
-  </div>
-</div></section>
-
-<section class="band luz" id="debate"><div class="wrap">
-  <h2>El mejor argumento de cada lado, y su punto débil</h2>
-  <p class="lead">Cada argumento lleva su evidencia, la objeción más fuerte y el dato que lo confirmaría o lo tiraría abajo.</p>
+<section class="band noche" id="debate"><div class="wrap">
+  <h2><span class="bas">A favor y en contra</span><span class="esp">Tesis optimistas y pesimistas</span></h2>
+  <p class="lead"><span class="bas">Los mejores motivos de cada lado, y lo que respondería el otro.</span><span class="esp">Cada tesis incluye evidencia, objeción principal y un criterio observable que la confirmaría.</span></p>
   <div class="two"><div class="opt"><h3 class="lado">Optimistas</h3><div id="opt"></div></div><div class="pes"><h3 class="lado">Pesimistas</h3><div id="pes"></div></div></div>
-  <div class="card" style="margin-top:30px"><h3>Quién gana hoy</h3><p>En ingresos, los pesimistas: los datos son claros y llevan años en la misma dirección. En la prima, el debate sigue abierto, porque depende de cuánta gente quiera tener ETH y eso no se deduce de los ingresos. Lo más frágil del lado optimista es que sus razones muestran que Ethereum es útil, no que ETH deba subir. Lo más frágil del lado pesimista es que valúa como empresa algo que nunca cotizó como empresa.</p></div>
+  <div class="card" style="margin-top:30px"><h3>Quién gana hoy</h3><p class="bas" style="margin:0">En los números del negocio, los pesimistas: Ethereum cobra cada vez menos y lleva años así. En si ETH puede funcionar como dinero digital, la discusión sigue abierta. Que Ethereum sea útil no garantiza que ETH suba, y que cobre poco no garantiza que baje.</p><p class="esp" style="margin:0">En ingresos, la evidencia favorece a los pesimistas y es persistente. Sobre la demanda monetaria el debate sigue abierto, porque no se deduce de los flujos. El punto débil optimista es inferir valor del activo a partir de la utilidad de la red; el pesimista, valuar como acción algo que nunca cotizó como tal.</p></div>
 </div></section>
 
-<section class="band noche" id="flip"><div class="wrap">
-  <h2>El flippening: qué tendría que pasar para superar a Bitcoin</h2>
-  <p class="lead">Se llama así al día en que ETH valga en total más que bitcoin. Hoy vale {ratio}% de lo que vale bitcoin. Tendría que multiplicarse por {mult} frente a él.</p>
-  <div class="card plot" style="margin-top:26px"><div id="fl"></div></div>
-  <p class="small" style="margin-top:14px">Capitalización de ETH como porcentaje de la de bitcoin, promedio trimestral. Coin Metrics hasta mayo de 2026; último punto, cálculo propio con precios de Fortune y CoinGlass. El máximo diario fue 82,4%, el 12 de junio de 2017.</p>
+<section class="band luz" id="flip"><div class="wrap">
+  <h2><span class="bas">¿Puede superar a Bitcoin?</span><span class="esp">Flippening: condiciones para superar a Bitcoin</span></h2>
+  <p class="lead"><span class="bas">Al día en que todo el ETH valga más que todo el bitcoin se lo llama «flippening». Hoy vale {ratio}% de lo que vale bitcoin: tendría que multiplicarse por {mult} frente a él.</span><span class="esp">La capitalización de ETH equivale a {ratio}% de la de BTC. El cruce exige que la relación se multiplique por {mult}, hasta {paridad} BTC por ETH con las ofertas actuales.</span></p>
+  <div class="card plot" style="margin-top:26px"><h3><span class="bas">Cuánto vale todo el ETH comparado con todo el bitcoin</span><span class="esp">Capitalización de ETH como porcentaje de la de BTC</span></h3><div id="fl"></div>
+  <p class="small" style="margin:10px 0 0">Promedio trimestral. Coin Metrics hasta mayo de 2026; último punto, cálculo propio con precios de Fortune y CoinGlass. El máximo diario fue 82,4%, el 12 de junio de 2017.</p></div>
   <div class="two">
     <div><h3>Los números que harían falta</h3><div class="tb stack" id="ft"></div></div>
     <div class="card calc"><h3>Calculá el cruce</h3>
       <label for="fb">Precio de bitcoin<output id="ob"></output><input type="range" id="fb" min="10000" max="250000" value="50000" step="5000"></label>
-      <label for="fv">Ventaja anual de ETH sobre bitcoin<output id="ov"></output><input type="range" id="fv" min="5" max="100" value="20" step="5"></label>
+      <label for="fv"><span class="bas">Cuánto más que bitcoin sube ETH por año</span><span class="esp">Exceso de rendimiento anual de ETH sobre BTC</span><output id="ov"></output><input type="range" id="fv" min="5" max="100" value="20" step="5"></label>
       <div class="res" aria-live="polite"><b id="fx"></b><p id="fy"></p></div></div>
   </div>
-  <h3 style="margin-top:40px;font-size:28px">Cinco condiciones</h3>
+  <h3 style="margin-top:40px;font-size:28px"><span class="bas">Cinco cosas que tendrían que pasar</span><span class="esp">Cinco condiciones</span></h3>
   <p class="lead">Ninguna alcanza sola. Las dos primeras nos parecen necesarias; las otras lo hacen más probable.</p>
   <ol class="cond" id="cond"></ol>
   <div class="two">
-    <div><h3>Los tres caminos</h3><p><b>ETH sube y bitcoin no se mueve.</b> ETH tendría que llegar a USD {flip}, 62% por encima de su máximo histórico de USD 4.954.</p><p><b>Bitcoin cae y ETH aguanta.</b> Bitcoin tendría que bajar {caida}%, hasta USD {btcmin}. Es el camino menos creíble: cuando bitcoin cae, ETH suele caer más.</p><p><b>Los dos se mueven.</b> Por ejemplo, bitcoin pierde la mitad y ETH se multiplica por {mitad}. Exige que se rompa la relación que mostró el mercado desde 2022.</p></div>
-    <div><h3>Nuestra lectura</h3><p>No es nuestro escenario central. ETH ya estuvo cerca en 2017 y en la zona de 45% entre 2021 y 2022, y desde entonces retrocedió. Además, hoy la vara es más alta: con la cantidad actual de monedas haría falta un precio de {paridad} BTC por ETH, por encima del récord de 0,15 de 2017.</p><p>Lo consideraríamos en marcha si la relación supera 40% y, a la vez, las comisiones crecen durante un año entero.</p></div>
+    <div><h3>Los tres caminos</h3><p><b>ETH sube y bitcoin no se mueve.</b> ETH tendría que llegar a USD {flip}, 62% por encima de su máximo histórico de USD 4.954.</p><p><b>Bitcoin cae y ETH aguanta.</b> Bitcoin tendría que bajar {caida}%, hasta USD {btcmin}. Es el menos creíble: cuando bitcoin cae, ETH suele caer más.</p><p><b>Los dos se mueven.</b> Por ejemplo, bitcoin pierde la mitad y ETH se multiplica por {mitad}. <span class="esp">Exige que se rompa la correlación observada desde 2022.</span></p></div>
+    <div><h3>Nuestra lectura</h3><p class="bas">Es posible, pero no lo vemos cerca. En 2017 ETH llegó a valer más de 80% de lo que valía bitcoin por un día, y en 2022 rondaba 45%. Desde entonces perdió terreno.</p><p class="bas">Empezaríamos a tomarlo en serio si vuelve a pasar 40% y, además, Ethereum cobra cada vez más durante un año entero.</p><p class="esp">No es el escenario central. La relación rondó 45% entre 2021 y 2022 y retrocedió desde entonces. El umbral de precio relativo también es más exigente: {paridad} BTC por ETH, sobre un récord de 0,15 en 2017.</p><p class="esp">Lo consideraríamos en marcha si la relación supera 40% y, a la vez, las comisiones crecen durante cuatro trimestres.</p></div>
   </div>
 </div></section>
 
-<section class="band luz" id="tablero"><div class="wrap">
-  <h2>Doce datos que seguimos cada semana</h2>
-  <p class="lead">La última columna dice qué cambio nos obligaría a revisar el análisis.</p>
-  <div class="card tb stack tx" style="margin-top:24px" id="tab"></div>
+<section class="band noche" id="tendencias"><div class="wrap">
+  <h2><span class="bas">Hacia dónde va cada dato</span><span class="esp">Evolución y tendencia de los indicadores</span></h2>
+  <p class="lead"><span class="bas">Cómo viene cambiando lo que más influye en el valor de ETH. El color dice si el cambio lo ayuda o lo perjudica.</span><span class="esp">Series ordenadas por su relación con la valuación. La variación compara el último dato con el más cercano a doce meses antes; si no hay, con el primero disponible.</span></p>
+  <div class="ley" style="margin-top:18px"><span><i style="background:var(--sky)"></i>Ayuda al valor de ETH</span><span><i style="background:var(--hot)"></i>Lo perjudica</span><span><i style="background:var(--soft)"></i>Tiene efectos en los dos sentidos, o casi no cambió</span></div>
+  <div class="tds" id="tds"></div>
 </div></section>
 
 <section class="band luz alt" id="ultimo"><div class="wrap two" style="margin-top:0">
@@ -300,20 +303,20 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 </div></section>
 
 <section class="band luz" id="promesas"><div class="wrap">
-  <h2>La tecnología cumplió; la economía, mucho menos</h2>
-  <p class="lead">Calificamos de 0 a 100 las promesas de Ethereum: 0 es refutada, 50 es a medias, 100 es cumplida. El puntaje es un juicio propio, pensado para discutirse.</p>
+  <h2><span class="bas">Qué prometió y qué cumplió</span><span class="esp">Cumplimiento de las promesas técnicas y económicas</span></h2>
+  <p class="lead"><span class="bas">Le pusimos nota de 0 a 100 a cada promesa de Ethereum. En tecnología le fue bien; en economía, bastante peor. Las notas son opinión nuestra.</span><span class="esp">Puntaje ordinal de 0 (refutada) a 100 (cumplida), con 50 como cumplimiento parcial. Es un juicio propio, sin pretensión de medida, pensado para discutirse.</span></p>
   <div class="two" id="hip"></div>
 </div></section>
 
 <section class="band noche" id="metodo"><div class="wrap">
   <h2>Cómo trabajamos</h2>
   <div class="three">
-    <div><h3>Los hechos se actualizan cada semana</h3><p>Cada dato lleva fecha y enlace. Si no hay dato nuevo, queda el anterior con su fecha a la vista. Los modelos se recalculan solos.</p></div>
-    <div><h3>Los juicios pasan por una persona</h3><p>Los supuestos, los puntajes, los argumentos y nuestras lecturas cambian solo con revisión humana, y queda anotado abajo.</p></div>
-    <div><h3>Mostramos rangos, no precios objetivo</h3><p>Separamos dato, cálculo propio y opinión. Cuando dos fuentes no coinciden, lo decimos.</p></div>
+    <div><h3>Los hechos se actualizan cada semana</h3><p>Cada dato lleva fecha y enlace. Si no hay dato nuevo, queda el anterior con su fecha a la vista. <span class="esp">Los modelos con insumos semanales se recalculan solos; los demás conservan la fecha de su fuente.</span></p></div>
+    <div><h3>Las opiniones pasan por una persona</h3><p>Los supuestos, las notas, los argumentos y nuestras lecturas cambian solo con revisión humana, y queda anotado abajo.</p></div>
+    <div><h3>Dos niveles, los mismos datos</h3><p>El nivel básico explica con palabras de todos los días. El especializado agrega fórmulas, supuestos y pruebas estadísticas. Las cifras y las conclusiones son las mismas.</p></div>
   </div>
   <div class="two">
-    <div><h3>Límites que conviene saber</h3><p>Muchos datos de fin de año vienen de sitios que citan a la fuente original, y parte se consultó en extractos de buscador. El archivo público de Coin Metrics termina en mayo de 2026. Las stablecoins en Ethereum van de USD 131.200 a 149.900 millones según quién cuente, y las direcciones activas difieren hasta 76%.</p><p>El texto se redacta con ayuda de Claude, una IA de Anthropic.</p></div>
+    <div><h3>Límites que conviene saber</h3><p>Muchos datos de fin de año vienen de sitios que citan a la fuente original, y parte se consultó en extractos de buscador. El archivo público de Coin Metrics termina en mayo de 2026.</p><p class="esp">Las definiciones no son homogéneas: las stablecoins en Ethereum van de USD 131.200 a 149.900 millones según quién cuente, y las direcciones activas difieren hasta 76%. En las series que combinan fuentes lo aclaramos al pie.</p><p>El texto se redacta con ayuda de Claude, una IA de Anthropic.</p></div>
     <div><h3>Qué se movió</h3><ul class="nl" id="cam"></ul></div>
   </div>
   <h3 style="margin-top:34px">Fuentes que seguimos</h3><ul class="src" id="src"></ul>
@@ -324,194 +327,263 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 <script>
 {
 /* ===== DATOS: la actualización semanal edita solo este bloque ===== */
+/* Un texto puede ser 'igual para los dos niveles' o ['básico', 'especializado'] */
 const DATA = {
   actualizado: '30 de diciembre de 2026',
-  /* base: de acá salen los modelos y el flippening. comEth: comisiones de L1 por día en ETH; en miles de millones de USD: defi, seguros (stablecoins + activos tokenizados en L1), oro; l2: lo que cobran las L2 en 30 días, en millones */
-  base: {precio: 1579, oferta: 122.35e6, comEth: 286, staking: 44.4e6, btc: 48634, btcOferta: 20.13e6, defi: 32.9, seguros: 146.1, oro: 25400, l2: 6.7},
-  /* v: valor; ant: valor de la semana anterior (null si no hay); lo/hi: límites que obligan a revisar el análisis (son juicios); u: unidad; d: decimales; f: fecha del dato */
-  indicadores: [
-    {n: 'Precio de ETH', v: 1579, ant: null, lo: 1400, hi: 1861, pre: 'USD ', u: '', d: 0, f: '30 dic. 2026', s: 'CoinGlass', url: 'https://www.coinglass.com/currencies/ETH'},
-    {n: 'Precio frente a Bitcoin', v: 0.0324, ant: null, lo: 0.0258, hi: 0.0352, pre: '', u: ' BTC', d: 4, f: '30 dic. 2026', s: 'Fortune', url: 'https://fortune.com/article/price-of-bitcoin-12-30-2026/'},
-    {n: 'Comisiones de la red principal', v: 286, ant: null, lo: null, hi: 1000, pre: '', u: ' ETH por día', d: 0, f: 'dic. 2026', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993'},
-    {n: 'ETH quemado en 30 días', v: 5421, ant: null, lo: null, hi: 90000, pre: '', u: ' ETH', d: 0, f: 'dic. 2026', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993'},
-    {n: 'Crecimiento anual de la oferta', v: 0.83, ant: null, lo: 0, hi: 1, pre: '', u: '%', d: 2, f: 'dic. 2026', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993'},
-    {n: 'Lo que pagan las segundas capas', v: 1.4, ant: null, lo: null, hi: 5, pre: '', u: '% de lo que cobran', d: 1, f: 'dic. 2026', s: 'Castle Labs', url: 'https://castlelabs.io/research/l2-economics'},
-    {n: 'Cuota de stablecoins', v: 46, ant: null, lo: 40, hi: null, pre: '', u: '%', d: 1, f: '28 dic. 2026', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/'},
-    {n: 'Cuota de activos tokenizados', v: 35, ant: null, lo: 30, hi: null, pre: '', u: '%', d: 1, f: 'dic. 2026', s: 'RWA.xyz', url: 'https://app.rwa.xyz/'},
-    {n: 'ETH inmovilizado por validadores', v: 36.3, ant: null, lo: null, hi: 40, pre: '', u: '% de la oferta', d: 1, f: '28 dic. 2026', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/'},
-    {n: 'Rendimiento de los validadores', v: 2.41, ant: null, lo: 2, hi: null, pre: '', u: '% anual', d: 2, f: '28 dic. 2026', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/'},
-    {n: 'Bloques por intermediarios que censuran', v: 25, ant: null, lo: null, hi: 40, pre: '', u: '%', d: 0, f: 'sept. 2026', s: 'Spark', url: 'https://www.spark.money/research/ethereum-mev-pbs-validator-economics'},
-    {n: 'Pagos de agentes (x402) por mes', v: 1.19, ant: null, lo: null, hi: 50, pre: 'USD ', u: ' millones', d: 2, f: 'mayo 2026', s: 'CryptoCoinShow', url: 'https://cryptocoinshow.com/research/ai-agents-onchain-year-end-2026/'}
+  /* base: de acá salen los modelos y el flippening. comEth: comisiones de L1 por día en ETH; en miles de millones de USD: defi, seguros (stablecoins + activos tokenizados en L1) y oro */
+  base: {precio: 1579, oferta: 122.35e6, comEth: 286, staking: 44.4e6, btc: 48634, btcOferta: 20.13e6, defi: 32.9, seguros: 146.1, oro: 25400},
+  /* tendencias. h: historia [AAAA-MM, valor]; el último punto es el dato actual. fav: 1 si subir ayuda al valor de ETH, -1 si lo perjudica, 0 si tiene efectos opuestos. d: decimales */
+  tendencias: [
+    {n: 'Precio de ETH', h: [['2021-03',1917],['2021-06',2272],['2021-09',3002],['2021-12',3687],['2022-03',3282],['2022-06',1042],['2022-09',1327],['2022-12',1195],['2023-03',1824],['2023-06',1935],['2023-09',1671],['2023-12',2279],['2024-03',3645],['2024-06',3438],['2024-09',2596],['2024-12',3332],['2025-03',1823],['2025-06',2489],['2025-09',4141],['2025-12',2968],['2026-03',2101],['2026-12',1579]], u: '', pre: 'USD ', d: 0, fav: 1, f: '30 dic. 2026', s: 'CoinGlass', url: 'https://www.coinglass.com/currencies/ETH', q: ['Cayó casi a la mitad en un año. Aun así, está por encima del piso de 2022.', 'Caída de 47% en doce meses. Precio al cierre de cada trimestre; el último punto es diario.'], nota: 'Historia: Coin Metrics.'},
+    {n: ['Cuántos bitcoins vale un ETH', 'Precio relativo ETH/BTC'], h: [['2021-03',0.0326],['2021-06',0.0648],['2021-09',0.0686],['2021-12',0.0795],['2022-03',0.072],['2022-06',0.0539],['2022-09',0.0683],['2022-12',0.0723],['2023-03',0.064],['2023-06',0.0635],['2023-09',0.0619],['2023-12',0.054],['2024-03',0.0512],['2024-06',0.0548],['2024-09',0.041],['2024-12',0.0357],['2025-03',0.0221],['2025-06',0.0232],['2025-09',0.0363],['2025-12',0.0339],['2026-03',0.0308],['2026-12',0.0324]], u: ' BTC', pre: '', d: 4, fav: 1, f: '30 dic. 2026', s: 'Fortune', url: 'https://fortune.com/article/price-of-bitcoin-12-30-2026/', q: ['Perdió más de la mitad de su valor frente a bitcoin desde 2022. En el último año se frenó la caída fuerte.', 'Tendencia descendente desde fines de 2021, con mínimo a comienzos de 2025. Aísla el desempeño propio del movimiento general del mercado.'], nota: 'Historia: Coin Metrics.'},
+    {n: ['Lo que cobra la red por día', 'Comisiones de L1 por día'], h: [['2021-03',11898],['2021-06',7672],['2021-09',6848],['2021-12',11389],['2022-03',9292],['2022-06',5928],['2022-09',2023],['2022-12',2219],['2023-03',3200],['2023-06',4984],['2023-09',2719],['2023-12',3449],['2024-03',4178],['2024-06',1593],['2024-09',1022],['2024-12',1899],['2025-03',802],['2025-06',498],['2025-09',357],['2025-12',234],['2026-03',194],['2026-12',286]], u: ' ETH', pre: '', d: 0, fav: 1, f: 'dic. 2026', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993', q: ['Se desplomó desde 2021. En 2026 repuntó un poco, pero sigue siendo muy poco. Es la base de los modelos que lo miran como negocio.', 'Caída de 98% desde comienzos de 2021. Repunta desde el mínimo del primer trimestre de 2026, 194 ETH. Insumo directo del flujo descontado.'], nota: 'Historia: Coin Metrics. Promedios trimestrales; el último, mensual.'},
+    {n: ['Operaciones por día', 'Transacciones diarias en L1'], h: [['2017-12',282],['2018-12',688],['2019-12',665],['2020-12',942],['2021-12',1265],['2022-12',1119],['2023-12',1050],['2024-12',1174],['2025-12',1435],['2026-12',2140]], u: ' mil', pre: '', d: 0, fav: 1, f: '15 dic. 2026', s: 'DropsTab', url: 'https://news.dropstab.com/latest/ethereum-transactions-fees-2026', q: ['Récord: nunca se usó tanto. El problema es que cada operación paga cada vez menos.', 'Máximo histórico tras las ampliaciones de capacidad. Eleva los ingresos solo si no lo compensa la caída de la comisión unitaria.'], nota: 'Promedios anuales. Historia: Coin Metrics.'},
+    {n: ['Lo que le pagan sus redes auxiliares', 'Transferencia de las L2 a L1'], h: [['2024-12',41],['2025-12',5.1],['2026-12',1.4]], u: '% de lo que cobran', pre: '', d: 1, fav: 1, f: 'dic. 2026', s: 'Castle Labs', url: 'https://castlelabs.io/research/l2-economics', q: ['Antes le dejaban una buena parte de lo que cobraban; ahora, casi nada.', 'La cuota se desploma desde que los blobs abarataron la publicación de datos, en marzo de 2024.'], nota: 'Aproximado: 2024 y 2025 son totales anuales de otras fuentes (MarketPilot y Hekaton Trading) y el último dato es de 30 días.'},
+    {n: ['Cuánto crece la cantidad de ETH', 'Crecimiento anual de la oferta'], h: [['2021-12',3.47],['2022-12',2.11],['2023-12',-0.28],['2024-12',0.24],['2025-12',0.72],['2026-12',0.83]], u: '% por año', pre: '', d: 2, fav: -1, f: 'dic. 2026', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993', q: ['En 2023 la cantidad de ETH llegó a bajar. Desde entonces crece cada año un poco más, aunque todavía es poco.', 'Pasó de contracción en 2023 a expansión creciente: la quema cayó junto con las comisiones y la emisión sube con el staking.'], nota: 'Historia: Coin Metrics.'},
+    {n: ['ETH guardado para cuidar la red', 'ETH en staking'], h: [['2026-01',29.8],['2026-08',34],['2026-12',36.3]], u: '% del total', pre: '', d: 1, fav: 0, f: '28 dic. 2026', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/', q: ['Más de un tercio está guardado y no se vende tan fácil. A cambio se reparte más ETH nuevo, y lo que gana cada uno baja: hoy, 2,41% por año.', 'Reduce la oferta líquida y encarece un ataque, pero aumenta la emisión y comprime el rendimiento, hoy 2,41%. El efecto neto sobre el precio es ambiguo.'], nota: 'El dato de agosto es de Digiko.'},
+    {n: ['Su parte de los dólares digitales', 'Cuota de stablecoins, solo L1'], h: [['2025-12',52.5],['2026-01',52.7],['2026-12',46]], u: '%', pre: '', d: 1, fav: 1, f: '28 dic. 2026', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/', q: ['Sigue primero, pero pierde terreno. Tron es el que más creció.', 'Pierde 6,5 puntos en un año, mientras Tron sube de 26,6 a 32,8%. Debilita los modelos de seguridad y capital depositado.'], nota: 'Historia: DefiLlama, vía The Defiant y 24/7 Wall St.'},
+    {n: ['Su parte de bonos, fondos y acciones digitales', 'Cuota de activos tokenizados, solo L1'], h: [['2026-01',65],['2026-06',58],['2026-09',48.4],['2026-12',35]], u: '%', pre: '', d: 1, fav: 1, f: 'dic. 2026', s: 'RWA.xyz', url: 'https://app.rwa.xyz/', q: ['Tenía casi dos tercios de este mercado, y ahora otros crecen más rápido. En dinero, lo que guarda Ethereum igual aumentó.', 'La cuota cae porque otras redes crecen más rápido; el monto en Ethereum aumentó durante 2026.'], nota: 'Aproximado: las fuentes no siempre cuentan los mismos activos, y eso puede exagerar la caída.'},
+    {n: ['Pagos entre programas de IA (x402)', 'Volumen mensual de x402'], h: [['2025-11',5.15],['2026-05',1.19]], u: ' millones', pre: 'USD ', d: 2, fav: 1, f: 'mayo 2026', s: 'CryptoCoinShow', url: 'https://cryptocoinshow.com/research/ai-agents-onchain-year-end-2026/', q: ['Se esperaba que los agentes de IA usaran mucho estas redes. Por ahora es muy poco dinero.', 'Volumen ajustado de Artemis. Las estimaciones difieren mucho según cuánto filtran las operaciones ficticias; todavía no pesa en la valuación.']},
+    {n: ['Bloques que rechazan operaciones sancionadas', 'Bloques por relés que censuran'], h: [['2022-10',51],['2026-06',38.6],['2026-09',25]], u: '%', pre: '', d: 1, fav: -1, f: 'sept. 2026', s: 'Spark', url: 'https://www.spark.money/research/ethereum-mev-pbs-validator-economics', q: ['Algunos intermediarios dejan afuera a direcciones sancionadas por Estados Unidos. Cuantos menos sean, más neutral es la red.', 'La neutralidad sostiene la tesis monetaria y la de liquidación. Las sanciones a Tornado Cash, en 2022, habían llevado la cuota por encima de 50%.'], nota: 'Historia: MEV Watch, vía Crypto Briefing y Blokz.'}
   ],
   /* f: fecha ISO */
   novedades: [
-    {f: '2026-12-29', t: 'Ethereum pausará las penalizaciones automáticas por votos contradictorios', x: 'Es una precaución por si alguien logra falsificar firmas de validadores. Quienes validan tienen que actualizar sus programas antes del 7 de enero; el resto no tiene que hacer nada.', url: 'https://eips.ethereum.org/EIPS/eip-8560'},
-    {f: '2026-12-29', t: 'Lido, el mayor servicio de staking, votará cómo prepararse para la computación cuántica', x: 'La votación empieza el 11 de enero y permitiría registrar claves resistentes a esas computadoras.', url: 'https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition'},
+    {f: '2026-12-29', t: 'Ethereum pausará las penalizaciones automáticas por votos contradictorios', x: ['Es una precaución por si alguien logra falsificar firmas de quienes cuidan la red. Si solo tenés ETH, no tenés que hacer nada.', 'EIP-8560 suspende el slashing por atestaciones contradictorias ante el riesgo de falsificación de firmas. Los validadores deben actualizar sus clientes antes del 7 de enero.'], url: 'https://eips.ethereum.org/EIPS/eip-8560'},
+    {f: '2026-12-29', t: 'Lido, el mayor servicio de staking, votará cómo prepararse para la computación cuántica', x: ['Lido guarda ETH de mucha gente para cuidar la red. La votación empieza el 11 de enero.', 'La votación empieza el 11 de enero y permitiría registrar claves resistentes a ataques cuánticos.'], url: 'https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition'},
     {f: '2026-12-24', t: 'Los fondos cotizados de ETH sumaron USD 16,8 millones en la semana', x: 'Es 65% menos que la semana anterior. Entre el 13 de noviembre y el 24 de diciembre el saldo sigue siendo muy negativo: salieron USD 920 millones.', url: 'https://www.kucoin.com/news/flash/ethereum-spot-etfs-see-16-8m-net-inflow-last-week-grayscale-eth-leads-with-42-6m'},
     {f: '2026-12-17', t: 'La actualización Glamsterdam ya tiene fecha: 26 de enero', x: 'Cambia cómo se arman los bloques y prepara a la red para procesar más. La fecha figura en la documentación oficial.', url: 'https://ethereum.org/roadmap/glamsterdam/'},
     {f: '2026-12-15', t: 'Glamsterdam se activó en Hoodi, la última red de prueba', x: 'Era el ensayo pendiente antes de llevarla a la red principal.', url: 'https://ethereum.org/roadmap/glamsterdam/'}
   ],
   agenda: [
     {f: '2027-01-07', t: 'Pausa de penalizaciones automáticas', x: 'A las 3:27 de la madrugada, hora argentina.'},
-    {f: '2027-01-07', ap: 1, t: 'La moneda emitida superaría a toda la quemada', x: 'Desde 2021 se quemaron 4,65 millones de ETH y los validadores cobraron 4,62 millones. Es una estimación de Axis Intelligence.'},
+    {f: '2027-01-07', ap: 1, t: 'La moneda emitida superaría a toda la quemada', x: ['Una parte de las comisiones se destruye. Hasta ahora se destruyó más ETH que el creado para pagarles a quienes cuidan la red, y eso está por darse vuelta. Es una estimación.', 'Quema acumulada desde 2021: 4,65 millones de ETH; recompensas de staking: 4,62 millones. Estimación de Axis Intelligence.']},
     {f: '2027-01-11', t: 'Lido empieza a votar su plan poscuántico', x: 'Hará falta una segunda votación para aplicarlo.'},
-    {f: '2027-01-26', t: 'Glamsterdam en la red principal', x: 'A las 11:40, hora argentina. Se apunta a pasar de 60 a 200 millones de gas por bloque, la medida de capacidad, pero de forma gradual. Compararemos las comisiones de 30 días antes y después.'}
+    {f: '2027-01-26', t: 'Glamsterdam en la red principal', x: ['A las 11:40, hora argentina. Le da a la red más lugar para operaciones, de forma gradual.', 'A las 11:40, hora argentina. Apunta a pasar gradualmente de 60 a 200 millones de gas por bloque. Compararemos las comisiones de 30 días antes y después.']}
   ],
   anual: [['2017',282,0.13],['2018',688,0.44],['2019',665,0.09],['2020',942,1.63],['2021',1265,27.18],['2022',1119,11.78],['2023',1050,6.59],['2024',1174,6.76],['2025',1435,1.43],['2026',2140,0.49]],
-  /* Modelos. ing: 1 si se basa en ingresos. calc: nombre del cálculo automático; o fijo: [mínimo, central, máximo]. {x} se reemplaza por el valor calculado */
+  /* Modelos. gr: grupo (ing, red, din, mer). calc: cálculo automático; o fijo: [mínimo, central, máximo]. n nombre, q pregunta, a a favor, b en contra, fx fórmula (solo especializado) */
   modelos: [
-    {n: 'Comisiones futuras', q: '¿Cuánto valen hoy las comisiones de mañana?', ing: 1, calc: 'dcf', fx: 'Valor = Σ C·(1+g)ᵗ / (1+r)ᵗ + valor final. C = USD {com} millones por año; g = 0, 20 y 40%; r = 12%; después, 3% perpetuo.', a: 'Las comisiones se queman o van a los validadores. Las dos cosas benefician a quien tiene ETH, así que cumplen el papel de la ganancia de una empresa. Es el modelo más exigente porque solo cuenta dinero cobrado.', b: 'Aplicado al oro o a bitcoin daría casi cero, y los dos valen billones. Medir ETH solo así supone de entrada que no es dinero. Además, parte de un año con comisiones muy bajas: en 2021 fueron 60 veces mayores.'},
-    {n: 'Comparación con otras redes', q: '¿Y si valiera lo mismo que sus rivales por dólar cobrado?', ing: 1, fijo: [107, 236, 695], fx: 'Valor = ingresos × múltiplo de los pares ÷ oferta. Ingresos: USD 207 millones. Múltiplos: Hyperliquid 63, Tron 81, Solana 198, BNB Chain 411. Centro: mediana.', a: 'BlackRock calculó que Ethereum cotiza a 1.328 veces sus ingresos anuales. Con el múltiplo de sus competidores valdría entre 56% y 93% menos que hoy. No hace falta creer en ningún pronóstico para llegar a eso.', b: 'Un múltiplo alto puede ser sobreprecio o una calidad distinta: Ethereum tiene mucho más capital depositado que cualquiera de ellos. Y los pares también pueden estar mal valuados. Los datos van hasta septiembre y octubre de 2026.'},
-    {n: 'Usuarios (Metcalfe)', q: '¿Cuánto vale una red con esta cantidad de gente?', fijo: [738, 1603, 3479], fx: 'ln(V) = 3,24 + 1,71 · ln(direcciones activas). Rango: un error típico, ±0,78 en logaritmos.', a: 'Más usuarios significan más contrapartes, más liquidez y más aplicaciones. Es la lógica de los teléfonos y las redes sociales, y funcionó para ETH entre 2017 y 2021.', b: 'El resultado casi coincide con el precio, pero es una casualidad: con otra fuente de direcciones da 827 o 4.222. No pasa ninguno de nuestros controles desde 2022.'},
-    {n: 'Depósitos en DeFi', q: '¿Cuánto vale la red por cada dólar que custodia?', calc: 'defi', fx: 'Valor = depósitos × 5, 7 o 9 ÷ oferta. Depósitos: USD {defi} mil millones. 7 es el promedio de 2020 a 2023.', a: 'Los depósitos miden confianza: es dinero que alguien arriesga en los contratos de la red. Un múltiplo estable permitiría ver si el precio se adelantó o se quedó atrás.', b: 'Es circular. Buena parte de los depósitos es ETH, así que si el precio baja, bajan los depósitos y el modelo dice que el precio bajo era correcto. Además, el múltiplo sale de un período de auge.'},
-    {n: 'Comisiones más prima', q: '¿Cuánto suma que se lo use como dinero?', fijo: [1895, 1895, 1895], fx: 'Valor = USD 104 de flujos + USD 1.791 de prima monetaria (TEM Journal, datos de 2022 a 2025).', a: 'Reconoce que ETH es dos cosas a la vez: un activo que genera ingresos y un dinero que se usa como reserva y garantía. Conceptualmente es el planteo más completo.', b: 'Más de 94% del resultado es la prima, y la prima se supone. En los hechos dice que ETH vale lo que el mercado estaba dispuesto a pagar por él en esos años.'},
-    {n: 'Costo promedio pagado', q: '¿A qué precio compraron los que tienen ETH?', fijo: [647, 2189, 2189], fx: 'Precio realizado = Σ (monedas × precio al que se movieron por última vez) ÷ oferta. Mínimo: 0,30 veces ese valor, el peor momento, en diciembre de 2018.', a: 'El precio está 28% por debajo del costo promedio, así que el tenedor típico pierde. Desde 2017 eso pasó solo 11% de los días. Un año después de esos días, el precio había subido 42% en la mediana, contra 30% de un día cualquiera.', b: 'Son apenas cinco episodios, tres de ellos entre 2018 y 2020, y en 31% de los casos el precio estaba todavía más abajo un año después. El costo es de mayo de 2026: si muchos vendieron con pérdida desde entonces, hoy es más bajo. Mide dolor, no valor.'},
-    {n: 'Demanda de seguridad', q: '¿Cuánto debe valer ETH para proteger lo que custodia?', calc: 'seg', fx: 'Precio = cobertura × activos protegidos ÷ (ETH en staking ÷ 3). Cobertura: 10, 25 y 50%. Activos: USD {seguros} mil millones en stablecoins y activos tokenizados.', a: 'Con un tercio del staking se puede frenar la red. Si comprar ese tercio cuesta mucho menos que lo que se protege, atacar conviene. A más activos ajenos, más tiene que valer ETH. Es el argumento que mejor une adopción y precio.', b: 'El porcentaje de cobertura es un supuesto nuestro y define todo el resultado. Además, el mercado puede convivir años con una red mal protegida, y los emisores de stablecoins pueden congelar o reemitir sus monedas tras un ataque.'},
-    {n: 'Fracción del oro', q: '¿Y si fuera una reserva de valor?', calc: 'oro', fx: 'Precio = 0,5, 1 o 3% del valor de todo el oro ÷ oferta. Oro: unos USD 25,4 billones (millones de millones).', a: 'El oro casi no produce ingresos y vale billones porque la gente confía en que otros lo van a querer. ETH es escaso, divisible, fácil de mover y además rinde. Hoy equivale a {poro}% del oro; bitcoin, a {pbtc}%.', b: 'No hay ninguna razón para elegir 1% y no 0,1%. El oro tiene milenios de historia; ETH cambia sus reglas cada pocos meses, y bitcoin ya ocupa el lugar de «oro digital».'},
-    {n: 'Promedio de ETHval', q: '¿Qué da combinar doce modelos?', fijo: [2963, 2963, 2963], fx: 'Promedio simple de 12 modelos, al 11 de noviembre de 2026.', a: 'Combinar estimaciones independientes suele reducir el error de cada una.', b: 'No son independientes: varios usan el precio actual como dato de entrada y se mueven con él. Uno pasó de USD 10.410 a 2.977 en un mes. Promediar errores que apuntan al mismo lado no los corrige.'}
+    {gr: 'ing', n: ['Lo que cobra la red', 'Flujo de comisiones descontado'], q: ['Si fuera un negocio, ¿cuánto valdría por lo que gana?', '¿Cuál es el valor presente de las comisiones futuras?'], calc: 'dcf',
+      a: ['Cada vez que alguien usa Ethereum paga una comisión, y ese dinero termina beneficiando a quienes tienen ETH. El modelo suma lo que la red podría cobrar en los próximos años y calcula cuánto convendría pagar hoy por todo eso.', 'Las comisiones se queman o se pagan a los validadores; ambas vías benefician al tenedor y cumplen el papel de la ganancia distribuible. Es el criterio más exigente: solo computa flujos efectivamente pagados.'],
+      b: ['El oro tampoco cobra nada y vale muchísimo. Si ETH se parece más a una moneda que a una empresa, esta cuenta se queda corta. Además, hoy las comisiones están muy bajas: en 2021 fueron 60 veces mayores.', 'Presupone que ETH no tiene demanda monetaria: aplicado al oro o a BTC daría casi cero. Parte de una base deprimida (en 2021 las comisiones fueron 60 veces mayores) y es muy sensible a la tasa de crecimiento. Igualar el precio actual exigiría {ginv}% anual durante diez años.'],
+      fx: 'V = [Σ C·(1+g)ᵗ/(1+r)ᵗ + VT] ÷ oferta, con t = 1…10. C = USD {com} millones por año; g = 0, 20 y 40%; r = 12%; crecimiento terminal, 3%.'},
+    {gr: 'ing', n: ['Comparado con sus rivales', 'Múltiplos de redes comparables'], q: ['¿Y si se pagara lo mismo que por otras redes?', '¿Qué valor resulta de aplicar el múltiplo de ingresos de sus pares?'], fijo: [107, 236, 695],
+      a: ['Es lo que se hace con una casa: mirar a cuánto se venden las parecidas. Por cada dólar que cobran, otras redes como Tron o Solana valen mucho menos que Ethereum. Con la misma vara, ETH valdría entre 56% y 93% menos que hoy.', 'BlackRock estima que Ethereum cotiza a 1.328 veces sus ingresos anuales. Con los múltiplos de sus pares, el valor sería entre 56% y 93% menor. No requiere proyectar flujos.'],
+      b: ['Que algo sea más caro no quiere decir que esté mal de precio: Ethereum guarda mucho más dinero que cualquiera de sus rivales. Y las otras redes también pueden estar mal valuadas.', 'El diferencial de múltiplo puede reflejar sobreprecio o calidad: Ethereum tiene bastante más capital depositado que cada par. La muestra es de cuatro redes, muy dispersa y con posible error de valuación común. Datos de septiembre y octubre de 2026.'],
+      fx: 'V = ingresos × múltiplo ÷ oferta. Ingresos: USD 207 millones. Múltiplos: Hyperliquid 63, Tron 81, Solana 198, BNB Chain 411. Centro: mediana.'},
+    {gr: 'red', n: ['Cuánta gente lo usa', 'Efecto de red (Metcalfe)'], q: ['¿Cuánto vale una red con esta cantidad de usuarios?', '¿Qué capitalización predice el número de direcciones activas?'], fijo: [738, 1603, 3479],
+      a: ['Cuanta más gente hay en una red, más útil es para todos, como pasó con el teléfono y WhatsApp. Entre 2017 y 2021 el precio de ETH y la cantidad de usuarios subieron juntos.', 'Más usuarios implican más contrapartes, liquidez y aplicaciones. Entre 2017 y 2021 las direcciones activas explicaron 68% de la varianza de la capitalización, en logaritmos.'],
+      b: ['Da casi el precio de hoy, pero es casualidad: si se cuentan los usuarios de otra manera, el resultado va de USD 827 a USD 4.222. Y desde 2022 el precio y los usuarios van cada uno por su lado.', 'La cercanía con el precio es fortuita: con otras fuentes de direcciones da 827 o 4.222. Desde 2022 el R² cae a 0,15 y el modelo no supera los controles de la sección siguiente. Una dirección tampoco equivale a un usuario.'],
+      fx: 'ln(V) = 3,24 + 1,71 · ln(direcciones activas). Rango: ±1 error estándar de la regresión (0,78 en logaritmos).'},
+    {gr: 'red', n: ['Cuánto dinero le confían', 'Múltiplo de depósitos en DeFi'], q: ['¿Cuánto vale por el dinero que la gente deja ahí?', '¿Qué valor corresponde al capital depositado en sus contratos?'], calc: 'defi',
+      a: ['Sobre Ethereum funcionan servicios para prestar, ahorrar y cambiar dinero sin bancos. Hoy guardan USD {defi} mil millones. Si la gente les confía más plata, la red debería valer más.', 'El capital depositado aproxima la confianza revelada: son fondos expuestos al riesgo de los contratos. Un múltiplo estable permitiría detectar desvíos del precio.'],
+      b: ['Se muerde la cola. Buena parte de lo depositado es ETH: si el precio baja, los depósitos valen menos y el modelo dice que estaba bien que bajara.', 'Es circular: buena parte del capital está denominado en ETH, así que la variable explicativa depende del precio. El múltiplo proviene de 2020 a 2023, un período que incluye el auge de DeFi.'],
+      fx: 'V = depósitos × m ÷ oferta. Depósitos: USD {defi} mil millones; m = 5, 7 y 9. El valor 7 es el promedio de 2020 a 2023.'},
+    {gr: 'red', n: ['Lo que cuesta protegerlo', 'Presupuesto de seguridad'], q: ['¿Cuánto debe valer ETH para que no convenga atacar la red?', '¿Qué precio hace antieconómico un ataque a la red?'], calc: 'seg',
+      a: ['Quien quiera frenar Ethereum tiene que comprar una montaña de ETH. Si ETH vale poco, atacar sale barato. Por eso, cuanto más dinero ajeno guarda la red, más debería valer ETH. Es la caja fuerte: tiene que ser más dura cuanto más hay adentro.', 'Con un tercio del staking se puede impedir la finalización de bloques. Si adquirirlo cuesta mucho menos que los activos protegidos, el ataque puede ser rentable. Es el modelo que mejor vincula adopción y precio.'],
+      b: ['Cuánto más dura tiene que ser la caja lo decidimos nosotros, y eso cambia todo el resultado. Además, una red puede pasar años mal protegida sin que el precio reaccione.', 'La cobertura exigida es un supuesto propio y determina todo el resultado. Es una condición normativa, no de equilibrio: el mercado puede tolerar una cobertura baja, y los emisores de stablecoins pueden congelar o reemitir tras un ataque.'],
+      fx: 'P = c × activos protegidos ÷ (ETH en staking ÷ 3). c = 10, 25 y 50%. Activos: USD {seguros} mil millones en stablecoins y activos tokenizados en L1.'},
+    {gr: 'din', n: ['Como el oro digital', 'Cuota de mercado del oro'], q: ['¿Y si la gente lo guardara como guarda oro?', '¿Qué precio corresponde a una fracción del oro como reserva de valor?'], calc: 'oro',
+      a: ['El oro casi no produce nada y vale una fortuna porque todos confían en que otros lo van a querer. ETH es escaso y fácil de mover. Si juntara 1% de lo que vale todo el oro, cada uno valdría USD {oro1}. Hoy junta {poro}%.', 'El valor del oro es casi por completo monetario, sin flujos. ETH comparte escasez, divisibilidad y portabilidad, y además rinde por staking. Equivale a {poro}% de la capitalización del oro; BTC, a {pbtc}%.'],
+      b: ['¿Por qué 1% y no 0,1%? No hay ninguna razón. El oro tiene miles de años de historia, y el lugar de «oro digital» ya lo ocupa bitcoin.', 'La cuota es arbitraria y define el resultado. ETH cambia sus reglas con frecuencia, no tiene un límite fijo de emisión y compite con BTC, ya instalado en ese papel.'],
+      fx: 'P = s × capitalización del oro ÷ oferta. s = 0,5, 1 y 3%. Oro: unos USD 25,4 billones (10¹²).'},
+    {gr: 'din', n: ['Negocio más dinero', 'Flujos más prima monetaria'], q: ['¿Y si fuera las dos cosas a la vez?', '¿Cuánto agrega la demanda monetaria al valor de los flujos?'], fijo: [1895, 1895, 1895],
+      a: ['ETH cobra comisiones y también se usa para ahorrar y como garantía de préstamos. Este modelo, de un trabajo académico, suma las dos partes. Como idea es la más completa.', 'Trata a ETH como activo híbrido: generador de flujos y activo monetario usado como reserva y garantía. Conceptualmente es la especificación más completa.'],
+      b: ['Casi todo el resultado sale de la parte «dinero», y esa parte se calcula mirando lo que la gente ya pagaba. Es casi como decir que vale lo que cuesta.', 'La prima monetaria representa 94,5% del resultado y no se deriva de forma independiente: en los hechos, recoge la disposición a pagar observada en la muestra.'],
+      fx: 'V = USD 104 de flujos + USD 1.791 de prima monetaria. TEM Journal, mayo de 2026, con datos de 2022 a 2025.'},
+    {gr: 'mer', n: ['Lo que pagó la gente', 'Precio realizado'], q: ['¿A qué precio compraron, en promedio, los que tienen ETH?', '¿Cuál es el costo de adquisición agregado de la oferta?'], fijo: [647, 2189, 2189],
+      a: ['Hoy ETH está 28% por debajo de lo que pagaron en promedio sus dueños: en conjunto, están perdiendo plata. Eso pasó pocas veces desde 2017 y, un año después, el precio solía estar más alto.', 'El precio está 28% por debajo del costo agregado, una condición que se dio en 11% de los días desde 2017. El rendimiento mediano a un año posterior fue 42%, contra 30% sin condicionar.'],
+      b: ['«Solía» no es «siempre»: casi una de cada tres veces siguió más abajo un año después. Y solo pasó en cinco momentos de la historia, muy poco para sacar una regla. Dice cuánto duele, no cuánto vale.', 'Son cinco episodios, tres de ellos entre 2018 y 2020, y en 31% de los días el precio seguía más abajo un año después: la muestra efectiva es mínima. El costo es de mayo de 2026 y pudo bajar por ventas con pérdida. No es una medida de valor fundamental.'],
+      fx: 'Precio realizado = Σ (monedas × precio de su último movimiento) ÷ oferta. Mínimo: 0,30 veces ese valor, el piso de diciembre de 2018.'},
+    {gr: 'mer', n: ['El promedio de doce modelos', 'Modelo combinado de ETHval'], q: ['¿Qué da si juntamos muchas opiniones?', '¿Qué resulta de promediar doce modelos?'], fijo: [2963, 2963, 2963],
+      a: ['El sitio ETHval junta doce cuentas distintas y saca el promedio. Muchas opiniones juntas suelen equivocarse menos que una sola.', 'La combinación de estimadores reduce el error cuando sus errores son independientes.'],
+      b: ['Eso funciona si cada una piensa por su cuenta, y acá varias se copian del precio actual. Una de las cuentas pasó de USD 10.410 a USD 2.977 en un mes.', 'No hay independencia: varios modelos usan el precio como insumo y comparten sesgo. Uno pasó de USD 10.410 a 2.977 en un mes. Promediar no corrige un sesgo común.'],
+      fx: 'Promedio simple de 12 modelos, al 11 de noviembre de 2026.'}
   ],
-  r2: [['Precio de bitcoin', 71], ['Comisiones, en USD', 27], ['Transacciones', 12], ['Direcciones activas', 5]],
-  /* t: título; e: evidencia; o: objeción; p: qué lo probaría; url y s: fuente */
+  /* R² de variaciones mensuales */
+  r2: [['Precio de bitcoin', 71], [['Lo que cobra la red', 'Comisiones, en USD'], 27], [['Operaciones', 'Transacciones'], 12], [['Usuarios', 'Direcciones activas'], 5]],
+  /* t: título; e: evidencia; o: objeción; p: qué lo confirmaría; url y s: fuente */
   optimistas: [
-    {t: 'Es la capa donde se asienta el dinero digital', e: 'Con sus L2 reúne 53% de las stablecoins y 51% de los activos tokenizados. Quien mueve mucho capital prioriza seguridad y liquidez, no el costo más bajo.', o: 'La misma fuente, BlackRock, advierte que la adopción por sí sola no levanta el valor de la moneda.', p: 'que el valor custodiado crezca y las comisiones también.', s: 'ValueWalk', url: 'https://www.valuewalk.com/blackrock-smart-contract-blockchains-report/'},
-    {t: 'Una reserva de valor no necesita ingresos', e: 'Ni el oro ni bitcoin los tienen. ETH suma un rendimiento de 2,41% y se acepta como garantía en casi todo DeFi.', o: 'Ese lugar ya tiene dueño. ETH vale {ratio}% de lo que vale bitcoin, y en 2022 valía más de 40%.', p: 'que ETH suba en meses en que bitcoin baja.'},
-    {t: 'Cada vez hay menos ETH a la venta', e: 'El staking pasó de 29,8 a 36,3% de la oferta en 2026, y una sola empresa, BitMine, juntó 5%, según sus propios informes.', o: 'Esa demanda ya ocurrió y el precio cayó 47% igual. La cola para retirar suma 1,15 millones de ETH, contra menos de 98.000 para entrar.', p: 'que la cola de entrada vuelva a superar a la de salida.', s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/'},
-    {t: 'Está mejor encaminado frente a la computación cuántica', e: 'Ethereum ya programó una defensa transitoria para el 7 de enero y tiene un cambio de firmas en su hoja de ruta. La propuesta equivalente de Bitcoin sigue en borrador, sin fecha.', o: 'Un plan no es una migración. Cambiar las firmas de toda la red es el paso más riesgoso de su historia.', p: 'que Izar, la actualización que trae las nuevas firmas, salga sin fallas.', s: 'EIP-8560', url: 'https://eips.ethereum.org/EIPS/eip-8560'},
-    {t: 'El pesimismo ya está en el precio', e: 'Cotiza 68% por debajo de su máximo y 28% por debajo del costo promedio de sus tenedores.', o: 'En 2018 llegó a cotizar 70% por debajo de ese costo. Barato frente al pasado no es barato frente a los ingresos.', p: 'que deje de caer con malas noticias.'}
+    {t: ['Por ahí pasa el dinero digital', 'Es la capa de liquidación del dinero digital'], e: ['Más de la mitad de los «dólares digitales» (stablecoins) vive en Ethereum o en sus redes auxiliares. Quien mueve mucha plata busca seguridad antes que lo más barato.', 'Con sus L2 reúne 53% de las stablecoins y 51% de los activos tokenizados. El capital grande prioriza seguridad y liquidez sobre costo.'], o: ['Que se use mucho no quiere decir que ETH suba. Lo advierte la misma empresa que publicó el dato, BlackRock.', 'La misma fuente, BlackRock, advierte que la adopción por sí sola no eleva el valor del activo.'], p: ['que crezcan a la vez el dinero que guarda y lo que cobra.', 'crecimiento simultáneo del valor custodiado y de las comisiones.'], s: 'ValueWalk', url: 'https://www.valuewalk.com/blackrock-smart-contract-blockchains-report/'},
+    {t: ['Para guardar valor no hace falta ganar plata', 'Una reserva de valor no necesita flujos'], e: ['El oro y bitcoin no pagan nada, y valen muchísimo. ETH encima da un interés cercano a 2,4% anual a quien lo deja trabajando en la red.', 'Ni el oro ni BTC los tienen. ETH suma un rendimiento de staking de 2,41% y es garantía aceptada en casi todo DeFi.'], o: ['Ese lugar ya lo ocupa bitcoin. ETH vale {ratio}% de lo que vale bitcoin, y en 2022 pasaba de 40%.', 'BTC ya ocupa ese lugar: la relación de capitalizaciones cayó de más de 40% en 2022 a {ratio}%. Además, el rendimiento es casi todo emisión nueva.'], p: ['que ETH suba en meses en que bitcoin baja.', 'rendimientos positivos en meses negativos de BTC.']},
+    {t: ['Hay menos ETH dando vueltas', 'Se reduce la oferta líquida'], e: ['Más de un tercio del ETH está guardado para proteger la red, y una sola empresa, BitMine, juntó 5% del total, según ella misma.', 'El staking pasó de 29,8 a 36,3% de la oferta en 2026, y BitMine declara tener 5%.'], o: ['Todo eso ya pasó y el precio igual cayó 47% en el año. Y ahora hay más gente esperando para sacarlo que para guardarlo.', 'Esa demanda ya se ejecutó y el precio cayó 47%. La cola de salida suma 1,15 millones de ETH, contra menos de 98.000 de entrada.'], p: ['que vuelva a haber más gente entrando que saliendo.', 'que la cola de entrada supere a la de salida.'], s: 'Axis Intelligence', url: 'https://axis-intelligence.com/ethereum-statistics/'},
+    {t: ['Se prepara antes para las computadoras cuánticas', 'Mejor encaminado en la transición poscuántica'], e: ['Esas máquinas podrían, algún día, falsificar firmas y robar fondos. Ethereum ya tiene un plan y una primera defensa con fecha, el 7 de enero. El de Bitcoin sigue en borrador.', 'Ya programó una defensa transitoria para el 7 de enero (EIP-8560) y tiene un cambio de firmas en su hoja de ruta. La propuesta equivalente de Bitcoin sigue en borrador, sin fecha.'], o: ['Tener un plan no es haberlo hecho. Va a ser la mudanza más delicada de su historia.', 'Un plan no es una migración: reemplazar el esquema de firmas es el cambio más riesgoso de su historia.'], p: ['que el cambio se haga sin fallas.', 'activación de Izar, que incorpora las nuevas firmas, sin incidentes.'], s: 'EIP-8560', url: 'https://eips.ethereum.org/EIPS/eip-8560'},
+    {t: ['Las malas noticias ya se saben', 'El pesimismo ya está descontado'], e: ['Cuesta 68% menos que en su mejor momento y 28% menos de lo que pagaron en promedio sus dueños.', 'Cotiza 68% por debajo de su máximo y 28% por debajo del precio realizado.'], o: ['Ya estuvo peor: en 2018 llegó a costar 70% menos que ese promedio. Que haya bajado mucho no lo hace barato.', 'En 2018 cotizó 70% por debajo del precio realizado. Barato frente a su historia no implica barato frente a sus ingresos.'], p: ['que deje de caer cuando hay malas noticias.', 'ausencia de caídas ante noticias adversas.']}
   ],
   pesimistas: [
-    {t: 'No hay ingresos que sostengan el precio', e: 'Vale {multh} años de comisiones. Tron, con más ingresos, vale unas 81 veces lo que genera por año.', o: 'Supone que ETH es una empresa. Bitcoin sale todavía peor con esa vara y vale cinco veces más.', p: 'que las comisiones sigan por debajo de 1.000 ETH por día con uso récord.', s: 'CryptoNews', url: 'https://cryptonews.net/news/altcoins/33841464/'},
-    {t: 'Su propio progreso destruye sus ingresos', e: 'Cada mejora de capacidad abarató el espacio en los bloques. Desde 2021 el uso subió 69% y lo cobrado cayó 98%. Glamsterdam suma más capacidad.', o: 'Internet también se abarató miles de veces y el negocio total creció. Puede faltar tiempo.', p: 'que tres meses después de Glamsterdam se cobre menos que antes.'},
-    {t: 'Las segundas capas se quedan con el negocio', e: 'Procesan más de 90% de las transacciones y pagan 1,4% de lo que cobran. Vitalik Buterin dijo en febrero que ese plan ya no tiene sentido.', o: 'Usan ETH como moneda y garantía, y las reglas de reparto se pueden cambiar.', p: 'que ninguna L2 grande acepte pagar más en 2027.', s: 'Castle Labs', url: 'https://castlelabs.io/research/l2-economics'},
-    {t: 'Los grandes compradores se están yendo', e: 'BitMine dio por terminadas sus compras el 21 de diciembre, con una pérdida estimada de USD 11.000 millones. Los fondos cotizados perdieron USD 1.740 millones netos en 2026, hasta el 18 de diciembre.', o: 'En las últimas dos semanas de datos los fondos volvieron a recibir dinero, aunque poco.', p: 'que BitMine venda, o que los fondos sigan perdiendo en el primer trimestre.', s: 'CoinDesk', url: 'https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss'},
-    {t: 'La historia de la moneda escasa se rompió', e: 'La oferta creció 0,83% en 2026, igual que la de bitcoin (0,82%). En 2028 bitcoin baja su emisión a la mitad; ETH no tiene nada parecido.', o: 'Menos de 1% anual es poco para cualquier dinero, y con más comisiones la quema vuelve a crecer.', p: 'que la oferta crezca más de 1% anual.', s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993'}
+    {t: ['Gana muy poco para lo que cuesta', 'Los ingresos no sostienen el precio'], e: ['Al ritmo de hoy, harían falta {multh} años de comisiones para juntar lo que vale. Tron, un rival que cobra más, vale unos 81 años.', 'Capitaliza {multh} veces sus comisiones anuales. Tron, con ingresos mayores, unas 81 veces.'], o: ['Eso supone que es una empresa. Con esa misma vara, bitcoin sale peor y vale cinco veces más.', 'Supone que ETH es una acción. BTC resulta aún peor con esa métrica y vale cinco veces más.'], p: ['que siga cobrando poco aunque se use más que nunca.', 'comisiones por debajo de 1.000 ETH diarios con uso récord.'], s: 'CryptoNews', url: 'https://cryptonews.net/news/altcoins/33841464/'},
+    {t: ['Cuanto mejor funciona, menos cobra', 'El aumento de capacidad reduce los ingresos'], e: ['Cada mejora abarató las operaciones. Desde 2021 se usa 69% más y cobra 98% menos. Y en enero llega otra mejora.', 'Cada ampliación abarató el espacio de bloque: desde 2021 el uso subió 69% y lo recaudado cayó 98%. Glamsterdam suma capacidad.'], o: ['Internet también se abarató muchísimo y el negocio total creció. Quizás falte tiempo.', 'La demanda puede ser elástica a largo plazo, como la de ancho de banda: el precio unitario cayó y el mercado total creció.'], p: ['que tres meses después de la mejora de enero cobre todavía menos.', 'menor recaudación tres meses después de Glamsterdam.']},
+    {t: ['Otros se quedan con el negocio', 'Las L2 capturan el margen'], e: ['Más de 90% de las operaciones pasa por redes auxiliares, que le devuelven a Ethereum 1,4% de lo que cobran. Su creador, Vitalik Buterin, dijo en febrero que ese plan ya no tiene sentido.', 'Procesan más de 90% de las transacciones y transfieren 1,4% de sus ingresos. Vitalik Buterin sostuvo en febrero que esa hoja de ruta ya no tiene sentido.'], o: ['Esas redes usan ETH, y las reglas para repartir se pueden cambiar.', 'Usan ETH como moneda y garantía, y el mecanismo de reparto es modificable por protocolo.'], p: ['que ninguna de las grandes acepte pagar más en 2027.', 'ninguna L2 grande acepta aumentar su aporte en 2027.'], s: 'Castle Labs', url: 'https://castlelabs.io/research/l2-economics'},
+    {t: ['Los grandes compradores aflojaron', 'Se agota la demanda institucional'], e: ['BitMine, la empresa que juntó 5% de todo el ETH, dejó de comprar el 21 de diciembre, con una pérdida estimada de USD 11.000 millones. Y de los fondos de inversión en ETH salió más plata de la que entró en 2026.', 'BitMine dio por terminadas sus compras el 21 de diciembre, con una pérdida no realizada estimada en USD 11.000 millones. Los ETF registraron salidas netas de USD 1.740 millones en 2026, hasta el 18 de diciembre.'], o: ['En las últimas dos semanas con datos volvió a entrar dinero a los fondos, aunque poco.', 'Las últimas dos semanas con datos muestran entradas netas, de magnitud menor.'], p: ['que BitMine empiece a vender o que los fondos sigan perdiendo plata.', 'ventas de BitMine o salidas netas de los ETF en el primer trimestre.'], s: 'CoinDesk', url: 'https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss'},
+    {t: ['Ya no es cada vez más escaso', 'La tesis deflacionaria no se cumplió'], e: ['Se decía que la cantidad de ETH iba a bajar. En 2026 subió 0,83%, casi igual que la de bitcoin. Y en 2028 bitcoin va a frenar todavía más su producción; ETH no tiene nada parecido.', 'La oferta creció 0,83% en 2026, similar a la de BTC (0,82%). En 2028 BTC reduce su emisión a la mitad; ETH no tiene un mecanismo equivalente.'], o: ['Menos de 1% por año es poco para cualquier dinero.', 'Menos de 1% anual es bajo para un activo monetario, y con más comisiones la quema vuelve a crecer.'], p: ['que la cantidad crezca más de 1% por año.', 'crecimiento de la oferta superior a 1% anual.'], s: 'TokenPost', url: 'https://www.tokenpost.com/news/investing/83993'}
   ],
   /* ETH como % de la capitalización de BTC, por trimestre desde 2016 */
   relacion: {desde: 2016, v: [7.1,11.6,10.1,7.6,10.1,41.4,45.3,28,47.6,43,29,18.3,20.6,18.3,12.2,12.2,13.3,14.3,19.4,18.3,21.2,35.9,42,46.1,44.2,41.6,44.7,45.2,43.6,41.3,38.7,33.5,33.5,31.3,27.9,22.6,17.2,13.4,20.9,20.9,18.9,18]},
   condiciones: [
-    {t: 'Que ETH se mueva por su cuenta', x: 'Si ETH solo amplifica a bitcoin, sube y baja con él, pero no lo alcanza de forma duradera. Hace falta demanda propia.', h: 'Hoy: bitcoin explica 71% de sus movimientos mensuales. Señal: menos de 40% durante un año.'},
-    {t: 'Que el uso vuelva a pagar', x: 'Para valer lo mismo que bitcoin al múltiplo de Tron, 81 veces, Ethereum debería cobrar USD {fee81} mil millones por año. Más que en 2021, su récord.', h: 'Hoy: USD {com} millones por año. Señal: un año entero por encima de USD 2.000 millones.'},
-    {t: 'Que custodie varias veces más dinero ajeno', x: 'Con una cobertura de 25%, el precio del cruce equivale a proteger USD {seg25} mil millones en la red principal; con 50%, USD {seg50} mil millones.', h: 'Hoy: USD {seguros} mil millones, con una cuota de stablecoins en baja. Señal: duplicar el monto sin perder más cuota.'},
-    {t: 'Que bitcoin tropiece solo', x: 'Sus dos riesgos propios son la computación cuántica, con millones de monedas en direcciones expuestas, y pagar su seguridad: en diciembre las comisiones fueron 0,91% de lo que ganan los mineros, y el resto se reduce a la mitad en 2028.', h: 'La objeción: una crisis de bitcoin golpearía a todo el sector. Señal: que bitcoin llegue a 2028 sin nuevas firmas ni más comisiones.'},
-    {t: 'Que los grandes fondos lo elijan como reserva', x: 'Alcanzar a bitcoin equivale a valer {pbtc}% de todo el oro, contra {poro}% hoy. Ese dinero viene de carteras institucionales, no de usuarios de la red.', h: 'Hoy: los fondos de ETH terminan 2026 con más retiros que ingresos. Señal: cuatro trimestres seguidos de ingresos mayores que los de bitcoin.'}
+    {t: ['Que deje de copiar a bitcoin', 'Demanda propia, no correlacionada'], x: ['Hoy sube y baja con él. Si siempre se mueven juntos, nunca lo alcanza. Hace falta gente que quiera ETH por motivos propios.', 'Si ETH solo amplifica a BTC, no puede alcanzarlo de forma duradera.'], h: ['Hoy la mayor parte de sus movimientos coincide con los de bitcoin.', 'Hoy: BTC explica 71% de la varianza mensual. Señal: menos de 40% durante un año.']},
+    {t: ['Que vuelva a cobrar bien', 'Recuperación de los ingresos'], x: ['Para valer lo mismo que bitcoin y que ese precio guardara la misma proporción con sus ganancias que en Tron, debería cobrar unos USD {fee81} mil millones por año. Es más que en su mejor año.', 'Para igualar a BTC al múltiplo de Tron, 81 veces, debería recaudar USD {fee81} mil millones por año, más que en 2021, su récord.'], h: ['Hoy cobra unos USD {com} millones por año.', 'Hoy: USD {com} millones por año. Señal: un año entero por encima de USD 2.000 millones.']},
+    {t: ['Que le confíen mucho más dinero', 'Expansión de los activos custodiados'], x: ['Más dólares digitales, bonos y acciones guardados en la red le darían más motivos para valer más. Harían falta varias veces los de hoy.', 'Con una cobertura de 25%, el precio del cruce equivale a proteger USD {seg25} mil millones en L1; con 50%, USD {seg50} mil millones.'], h: ['Hoy guarda USD {seguros} mil millones, y sus rivales le están sacando terreno.', 'Hoy: USD {seguros} mil millones, con cuota de stablecoins en baja. Señal: duplicar el monto sin perder cuota.']},
+    {t: ['Que bitcoin tropiece solo', 'Riesgo idiosincrático de Bitcoin'], x: ['Tiene dos problemas propios: protegerse de las computadoras cuánticas y seguir pagándoles a los mineros que lo cuidan, que en 2028 van a recibir la mitad de monedas nuevas.', 'Dos riesgos propios: la exposición cuántica de millones de monedas y el presupuesto de seguridad. En diciembre las comisiones fueron 0,91% del ingreso minero, y la emisión se reduce a la mitad en 2028.'], h: ['Ojo: si bitcoin tiene una crisis, lo más probable es que arrastre a todos, incluido ETH.', 'Objeción: una crisis de BTC afectaría a todo el sector. Señal: que llegue a 2028 sin nuevas firmas ni más comisiones.']},
+    {t: ['Que los grandes ahorristas lo elijan', 'Asignación institucional como reserva'], x: ['Los que mueven fortunas, como fondos y empresas, tendrían que preferirlo para guardar valor. Hoy eligen bitcoin.', 'Alcanzar a BTC equivale a {pbtc}% de la capitalización del oro, contra {poro}% actual. Ese capital proviene de carteras institucionales, no de usuarios de la red.'], h: ['En 2026 salió más plata de los fondos de ETH de la que entró.', 'Hoy: los ETF de ETH cierran 2026 con salidas netas. Señal: cuatro trimestres seguidos de entradas mayores que las de BTC.']}
   ],
-  metcalfe: {desde: 2017, precio: [19,159,273,433,859,572,336,161,129,220,211,163,185,205,343,495,1546,2591,2855,4104,2933,2223,1515,1300,1589,1861,1757,1970,2916,3374,2794,3092,2670,2192,3941,3444,2392,2253], modelo: [8,75,212,581,1159,854,573,574,396,638,541,475,594,884,1187,1315,1567,2134,1412,1614,1563,1249,1302,1318,1170,1147,1032,1022,1371,1445,1172,1334,1559,1505,2002,2319,3845,2714]},
-  tecnologicas: [['Programas que cualquiera puede usar',100,'En funcionamiento desde 2015'],['Base para monedas y finanzas',100,'USD 131.200 millones en stablecoins'],['Dejar la minería',100,'Completado en septiembre de 2022'],['ETH como combustible',75,'Paga cada operación en la red principal; en algunas L2 queda oculto'],['Escalar',75,'Unos 25 millones de transacciones diarias, pero repartidas'],['Ser neutral y descentralizada',50,'Tres empresas arman la mayoría de los bloques'],['Usos no financieros',25,'Existen, pero casi todo el valor es financiero'],['Adopción masiva',25,'420.000 direcciones diarias, contra 2,9 millones en Tron']],
-  economicas: [['Ser el lugar donde se liquida todo',75,'53% de las stablecoins contando sus L2, aunque la cuota baja'],['Que el uso genere ingresos para ETH',25,'Récord de uso con 98% menos comisiones que en 2021'],['Que las segundas capas le paguen',25,'Escalaron la red, pero pagan casi nada'],['Que haya cada vez menos ETH',0,'La cantidad subió 1,01 millones en 2026']],
-  cambios: [{f: '31 de diciembre de 2026', t: 'El sitio pasa a centrarse en la valuación', x: 'Sale el radar de alertas. Entran nueve modelos con su crítica, los argumentos de cada lado y el análisis del flippening. Se corrige ETH/BTC con el dato del 30 de diciembre.'}, {f: '30 de diciembre de 2026', t: 'Empieza el observatorio', x: 'Quedan fijadas la línea de base, los límites de alerta y los puntajes de las promesas.'}],
-  fuentes: [['BlackRock, comparación de siete redes (vía ValueWalk)','https://www.valuewalk.com/blackrock-smart-contract-blockchains-report/'],['Fortune, precio de bitcoin','https://fortune.com/article/price-of-bitcoin-12-30-2026/'],['Yahoo Finance, precio del oro','https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-30-110857560.html'],['Bitcoin.com, ingresos de los mineros en 2026','https://news.bitcoin.com/mining/bitcoin-mining-2026-year-survival-innovation-transformation/'],['DefiLlama, preparación cuántica de Bitcoin','https://defillama.com/quantum-readiness/bitcoin'],['Coinotag, fondos cotizados de ETH en 2026','https://en.coinotag.com/ethereum-eth-spot-etfs-2026-net-redemptions-1-74b'],['Flippening.org, seguimiento de la relación','https://flippening.org/'],['ethereum.org, hoja de ruta de Glamsterdam','https://ethereum.org/roadmap/glamsterdam/'],['Coin Metrics, datos históricos','https://raw.githubusercontent.com/coinmetrics/data/master/csv/eth.csv'],['Axis Intelligence, estadísticas de Ethereum','https://axis-intelligence.com/ethereum-statistics/'],['TokenPost, comisiones y oferta en 2026','https://www.tokenpost.com/news/investing/83993'],['DropsTab, transacciones y comisiones de 2026','https://news.dropstab.com/latest/ethereum-transactions-fees-2026'],['Castle Labs, economía de las segundas capas','https://castlelabs.io/research/l2-economics'],['ETHval, modelos de valuación','https://ethval.com/'],['TEM Journal, valuación con prima monetaria','https://www.temjournal.com/content/152/TEMJournalMay2026_1016_1024.pdf'],['CryptoCoinShow, agentes de IA','https://cryptocoinshow.com/research/ai-agents-onchain-year-end-2026/'],['Benzinga, informe de BlackRock','https://www.benzinga.com/crypto/cryptocurrency/26/12/64134014/blackrock-ethereum-tokenization']]
+  /* metcalfe: precio y modelo, promedios trimestrales; nube: por mes desde 2017, [miles de direcciones activas, capitalización en miles de millones] */
+  metcalfe: {desde: 2017, precio: [19,159,273,433,859,572,336,161,129,220,211,163,185,205,343,495,1546,2591,2855,4104,2933,2223,1515,1300,1589,1861,1757,1970,2916,3374,2794,3092,2670,2192,3941,3444,2392,2253], modelo: [8,75,212,581,1159,854,573,574,396,638,541,475,594,884,1187,1315,1567,2134,1412,1614,1563,1249,1302,1318,1170,1147,1032,1022,1371,1445,1172,1334,1559,1505,2002,2319,3845,2714], nube: [[17,0.9],[18,1.1],[32,3.1],[36,4.6],[70,11.3],[133,28.1],[133,20.6],[171,28.3],[178,28.2],[170,29.1],[234,34.2],[435,61.3],[591,105.4],[388,84.7],[330,61.2],[348,51.5],[407,67.2],[377,51.9],[314,46.4],[323,32.5],[268,23.1],[302,21.3],[311,17.3],[305,11.2],[260,13.2],[215,13.2],[267,14.3],[304,17.4],[323,23.3],[363,29.2],[315,26.5],[306,21.4],[285,20.0],[291,19.3],[275,18.8],[280,15.0],[260,17.1],[317,26.2],[385,17.7],[377,19.0],[393,23.0],[460,26.3],[513,29.0],[517,45.1],[442,41.4],[506,42.5],[553,55.3],[516,70.9],[573,137.5],[604,195.1],[580,199.8],[692,265.3],[764,365.0],[661,271.6],[604,249.0],[533,363.8],[536,391.6],[590,449.3],[621,523.3],[605,477.8],[583,360.7],[592,339.0],[611,340.9],[557,368.1],[545,260.5],[468,164.8],[557,162.9],[538,204.1],[524,178.8],[510,164.8],[536,156.3],[587,149.0],[529,176.7],[498,195.8],[496,201.9],[507,230.9],[459,222.2],[538,218.7],[450,227.6],[451,211.2],[512,194.9],[464,199.6],[445,239.2],[496,271.8],[523,285.4],[523,330.0],[620,435.7],[596,390.0],[576,397.3],[550,428.6],[532,393.4],[512,318.1],[480,296.8],[495,303.1],[545,375.3],[603,438.8],[565,401.1],[630,321.4],[608,243.1],[587,203.5],[581,287.0],[601,303.8],[653,390.3],[735,514.4],[703,525.7],[735,497.7],[721,388.4],[826,366.1],[1053,372.5],[1035,245.8],[986,253.1],[843,274.7],[831,273.5]]},
+  tecnologicas: [['Programas que cualquiera puede usar',100,'En funcionamiento desde 2015'],['Base para monedas y finanzas',100,['Guarda USD 131.200 millones en dólares digitales','USD 131.200 millones en stablecoins']],['Dejar la minería',100,['Lo hizo en 2022 y casi no gasta energía','Completado en septiembre de 2022']],['ETH como combustible',75,['Se paga con ETH cada operación, aunque en algunas redes auxiliares no se nota','Paga cada operación en L1; en algunas L2 queda oculto']],[['Crecer sin trabarse','Escalar'],75,['Unos 25 millones de operaciones por día, repartidas en muchas redes','Unos 25 millones de transacciones diarias, pero fragmentadas entre L2']],[['Que nadie la controle','Ser neutral y descentralizada'],50,['Tres empresas arman la mayoría de los bloques de operaciones','Tres constructores arman la mayoría de los bloques']],['Usos no financieros',25,'Existen, pero casi todo el valor es financiero'],['Adopción masiva',25,['Unos 420.000 usuarios por día, contra 2,9 millones en Tron','420.000 direcciones diarias, contra 2,9 millones en Tron']]],
+  economicas: [[['Que el dinero digital pase por ahí','Ser la capa de liquidación'],75,['Tiene más de la mitad de los dólares digitales, contando sus redes auxiliares, pero pierde terreno','53% de las stablecoins contando sus L2, aunque la cuota baja']],[['Que el uso le deje ganancias','Que el uso genere ingresos para ETH'],25,'Récord de uso con 98% menos comisiones que en 2021'],[['Que las redes auxiliares le paguen','Que las L2 le paguen'],25,['La ayudaron a crecer, pero le pagan casi nada','Escalaron la red, pero transfieren 1,4% de sus ingresos']],['Que haya cada vez menos ETH',0,'La cantidad subió 1,01 millones en 2026']],
+  cambios: [{f: '31 de diciembre de 2026', t: 'Dos niveles de lectura y evolución de cada dato', x: 'La página se puede leer en nivel básico o especializado. Salen la sección sobre la prima y la del flujo descontado a fondo. El tablero de límites pasa a mostrar historia y tendencia, y se rehacen los gráficos de modelos y de usuarios.'}, {f: '31 de diciembre de 2026', t: 'El sitio pasa a centrarse en la valuación', x: 'Sale el radar de alertas. Entran nueve modelos con su crítica, los argumentos de cada lado y el análisis del flippening. Se corrige ETH/BTC con el dato del 30 de diciembre.'}, {f: '30 de diciembre de 2026', t: 'Empieza el observatorio', x: 'Quedan fijadas la línea de base, los límites de alerta y los puntajes de las promesas.'}],
+  fuentes: [['BlackRock, comparación de siete redes (vía ValueWalk)','https://www.valuewalk.com/blackrock-smart-contract-blockchains-report/'],['Fortune, precio de bitcoin','https://fortune.com/article/price-of-bitcoin-12-30-2026/'],['Yahoo Finance, precio del oro','https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-30-110857560.html'],['Bitcoin.com, ingresos de los mineros en 2026','https://news.bitcoin.com/mining/bitcoin-mining-2026-year-survival-innovation-transformation/'],['DefiLlama, preparación cuántica de Bitcoin','https://defillama.com/quantum-readiness/bitcoin'],['Coinotag, fondos cotizados de ETH en 2026','https://en.coinotag.com/ethereum-eth-spot-etfs-2026-net-redemptions-1-74b'],['Flippening.org, seguimiento de la relación','https://flippening.org/'],['ethereum.org, hoja de ruta de Glamsterdam','https://ethereum.org/roadmap/glamsterdam/'],['Coin Metrics, datos históricos','https://raw.githubusercontent.com/coinmetrics/data/master/csv/eth.csv'],['Axis Intelligence, estadísticas de Ethereum','https://axis-intelligence.com/ethereum-statistics/'],['TokenPost, comisiones y oferta en 2026','https://www.tokenpost.com/news/investing/83993'],['DropsTab, transacciones y comisiones de 2026','https://news.dropstab.com/latest/ethereum-transactions-fees-2026'],['Castle Labs, economía de las segundas capas','https://castlelabs.io/research/l2-economics'],['ETHval, modelos de valuación','https://ethval.com/'],['TEM Journal, valuación con prima monetaria','https://www.temjournal.com/content/152/TEMJournalMay2026_1016_1024.pdf'],['CryptoCoinShow, agentes de IA','https://cryptocoinshow.com/research/ai-agents-onchain-year-end-2026/'],['Benzinga, informe de BlackRock','https://www.benzinga.com/crypto/cryptocurrency/26/12/64134014/blackrock-ethereum-tokenization'],['The Defiant, cuota de stablecoins (vía CryptoNews)','https://cryptonews.net/news/ethereum/33890169/'],['24/7 Wall St., stablecoins por red','https://247wallst.com/investing/cryptocurrency/2026/12/12/can-tron-and-solana-benefit-from-ethereums-shrinking-stablecoin-market-share/'],['Digiko, staking en agosto de 2026','https://digiko.io/crypto/ethereum-staking-hit-a-record-34-read-why-yields-fell'],['Spark, activos tokenizados en Ethereum','https://www.spark.money/research/ethereum-rwa-tokenization-dominance-analysis'],['Crypto Times, cuota de activos tokenizados','https://www.cryptotimes.io/2026/09/25/ethereum-leads-46b-tokenized-rwa-market-with-48-4-share/'],['MarketPilot, segundas capas en 2024','https://marketpilotdaily.com/ethereum-ultrasound-money-has-l2-scaling-broken-the-model/'],['Hekaton Trading, segundas capas en 2025','https://hekatontrading.substack.com/p/the-ethereum-bleed'],['Crypto Briefing, relés en 2022','https://cryptobriefing.com/51-of-ethereum-blocks-can-now-be-censored-its-time-for-flashbots-to-shut-down/'],['Blokz, relés en junio de 2026','https://www.blokz.dev/articles/the-excluded-transaction-focil-censorship-resistance-and-what-block-builders-can-deny-ai-agents']]
 };
 /* ===== fin de los datos ===== */
 
 const $ = (i) => document.getElementById(i), put = (i, h) => { $(i).innerHTML = h; };
-const e = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const raiz = document.documentElement, esp = () => raiz.dataset.nivel === 'especializado';
+/* un texto puede ser 'igual para los dos niveles' o ['básico', 'especializado'] */
+const L = (v) => Array.isArray(v) ? v[esp() ? 1 : 0] : v;
+const e = (s) => String(L(s)).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const num = (v, d = 0) => v.toLocaleString('es-AR', {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always'});
 const val = (v, d) => num(v, d).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
 const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'mayo', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
 const dm = (f) => { const p = f.split('-').map(Number); return [p[2], MES[p[1] - 1], p[0]]; };
+const my = (f) => { const p = f.split('-').map(Number); return `${MES[p[1] - 1]} ${p[0]}`; };
 const prom = (l) => Math.round(l.reduce((a, r) => a + r[1], 0) / l.length);
 
 /* modelos */
-const B = DATA.base, com = B.comEth * 365.25 * B.precio, cap = B.precio * B.oferta, capB = B.btc * B.btcOferta, l2 = B.l2 * 1e6 * 365.25 / 30;
-const dcf = (g, r, t = .03, c = com) => { let s = 0; for (let k = 1; k <= 10; k++) s += c * (1 + g) ** k / (1 + r) ** k; const f = c * (1 + g) ** 10 * (1 + t) / (r - t) / (1 + r) ** 10; return {v: (s + f) / B.oferta, f: f / (s + f)}; };
-const inv = (obj, r) => { let a = -.5, b = 5; for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (dcf(m, r).v < obj) a = m; else b = m; } return a; };
+const B = DATA.base, com = B.comEth * 365.25 * B.precio, cap = B.precio * B.oferta, capB = B.btc * B.btcOferta;
+const dcf = (g, r, t = .03) => { let s = 0; for (let k = 1; k <= 10; k++) s += com * (1 + g) ** k / (1 + r) ** k; return (s + com * (1 + g) ** 10 * (1 + t) / (r - t) / (1 + r) ** 10) / B.oferta; };
+const inv = (obj, r) => { let a = -.5, b = 5; for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (dcf(m, r) < obj) a = m; else b = m; } return a; };
 const CALC = {
-  dcf: () => [0, .2, .4].map((g) => dcf(g, .12).v),
+  dcf: () => [0, .2, .4].map((g) => dcf(g, .12)),
   defi: () => [5, 7, 9].map((m) => B.defi * 1e9 * m / B.oferta),
   seg: () => [.1, .25, .5].map((c) => c * B.seguros * 1e9 / (B.staking / 3)),
   oro: () => [.005, .01, .03].map((c) => c * B.oro * 1e9 / B.oferta)
 };
+const GR = {ing: [['Como un negocio', 'Ingresos'], '#c8431f'], red: [['Como una red', 'Red y capital depositado'], '#17698f'], din: [['Como dinero', 'Activo monetario'], '#8a5d00'], mer: [['Lo que dice el mercado', 'Referencias de mercado'], '#5d4a94']};
 const MO = DATA.modelos.map((m) => ({...m, r: m.fijo || CALC[m.calc]()}));
-const flip = capB / B.oferta, D0 = dcf(.2, .12), gi = inv(B.precio, .12), mu = capB / cap;
-const K = {precio: num(B.precio), dcf: num(D0.v), resto: num(B.precio - D0.v), prima: num((1 - D0.v / B.precio) * 100), pdcf: (D0.v / B.precio * 100).toFixed(1), ginv: num(gi * 100), fin: num(com * (1 + gi) ** 10 / 1e9), com: num(com / 1e6), l2: num(l2 / 1e6), dcfl2: num(dcf(.2, .12, .03, com + l2 * .986).v), vt: num(D0.f * 100), defi: num(B.defi, 1), seguros: num(B.seguros, 1), poro: num(cap / B.oro / 1e7, 2), pbtc: num(capB / B.oro / 1e7, 1), ratio: num(cap / capB * 100), mult: num(mu, 1), flip: num(flip), caida: num((1 - 1 / mu) * 100), btcmin: num(cap / B.btcOferta), mitad: num(mu / 2, 1), paridad: num(B.btcOferta / B.oferta, 3), multh: num(cap / com), fee81: num(capB / 81 / 1e9), seg25: num(B.staking / 3 * flip / .25 / 1e9), seg50: num(B.staking / 3 * flip / .5 / 1e9)};
+const flip = capB / B.oferta, gi = inv(B.precio, .12), mu = capB / cap;
+const bajos = MO.filter((m) => m.gr === 'ing').map((m) => (1 - m.r[1] / B.precio) * 100).sort((a, b) => a - b), cen = MO.map((m) => m.r[1]);
+const K = {precio: num(B.precio), min: num(Math.min(...cen)), max: num(Math.max(...cen)), bajo1: num(bajos[bajos.length - 1]), bajo2: num(bajos[0]), oro1: num(CALC.oro()[1]), ginv: num(gi * 100), com: num(com / 1e6), defi: num(B.defi, 1), seguros: num(B.seguros, 1), poro: num(cap / B.oro / 1e7, 2), pbtc: num(capB / B.oro / 1e7, 1), ratio: num(cap / capB * 100), mult: num(mu, 1), flip: num(flip), caida: num((1 - 1 / mu) * 100), btcmin: num(cap / B.btcOferta), mitad: num(mu / 2, 1), paridad: num(B.btcOferta / B.oferta, 3), multh: num(cap / com), fee81: num(capB / 81 / 1e9), seg25: num(B.staking / 3 * flip / .25 / 1e9), seg50: num(B.staking / 3 * flip / .5 / 1e9)};
 const tk = (s) => s.replace(/\{(\w+)\}/g, (m, k) => k in K ? K[k] : m), x = (s) => tk(e(s));
-{ const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.includes('{')) w.currentNode.data = tk(w.currentNode.data);
-  document.querySelectorAll('.pila,.pila i').forEach((n) => { for (const a of ['style', 'aria-label']) if (n.hasAttribute(a)) n.setAttribute(a, tk(n.getAttribute(a))); }); }
-const rg = (r) => r[0] === r[2] ? 'Sin rango: es una sola estimación' : `Rango: ${num(r[0])} a ${num(r[2])}`;
+{ const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.includes('{')) w.currentNode.data = tk(w.currentNode.data); }
 
-put('hoy', x('Precio: USD {precio}. Las comisiones explican USD {dcf}; el otro {prima}% es una prima.').replace(/(USD [\d.]+; |\d+% )/g, '<b>$1</b>'));
-put('stamp', `Actualizado el ${e(DATA.actualizado)}`);
-put('kp', [[K.multh, 'años de comisiones actuales hacen falta para igualar lo que vale ETH'], [K.ginv + '%', 'por año durante diez años tendrían que crecer las comisiones para justificar el precio'], ['−28%', 'está el precio frente al costo promedio de quienes tienen ETH (dato de mayo)'], ['×' + K.mult, 'tendría que multiplicarse frente a bitcoin para superarlo']].map((k) => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join(''));
-put('mds', MO.map((m) => `<article class="md ${m.ing ? 'bajo' : ''}"><div><h3>${e(m.n)}</h3><p>${e(m.q)}</p><div class="r">USD ${num(m.r[1])}</div><span class="small">${rg(m.r)}</span></div><div><h4>El razonamiento</h4><p>${x(m.a)}</p><div class="no"><h4>La crítica</h4><p>${x(m.b)}</p></div><p class="fx" style="margin:0">${x(m.fx)}</p></div></article>`).join(''));
-const GS = [0, .2, .4, .6, .8, 1];
-put('heat', `<table><thead><tr><th>Descuento</th>${GS.map((g) => `<th>${g * 100}%</th>`).join('')}</tr></thead><tbody>${[.08, .1, .12, .15].map((r) => `<tr><td>${Math.round(r * 100)}%</td>${GS.map((g) => { const v = dcf(g, r).v, q = Math.min(1, Math.log10(v / 10) / 2.4); return `<td style="${v >= B.precio ? 'background:#f6b40e;color:#0b2438' : `background:rgba(143,208,234,${(.04 + q * .3).toFixed(2)})`}">${num(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`);
-const val1 = (i) => +$(i).value;
-const cal = () => {
-  const g = val1('cg') / 100, r = val1('cr') / 100, t = val1('ct') / 100, l = val1('cl') / 100, c = com - l2 * .014 + l2 * l, o = dcf(g, r, t, c);
-  put('og', num(g * 100) + '%'); put('or', num(r * 100) + '%'); put('ot', num(t * 100, 1) + '%'); put('ol', num(l * 100) + '%');
-  put('cv', 'USD ' + num(o.v)); put('cx', `por ETH: ${num(o.v / B.precio * 100)}% del precio actual. En el año diez la red cobraría USD ${num(c * (1 + g) ** 10 / 1e9, 1)} mil millones; el récord es 9,9.`);
-};
 const cru = () => {
-  const p = val1('fb'), v = val1('fv') / 100, obj = p * B.btcOferta / B.oferta, a = Math.log(mu) / Math.log(1 + v);
+  const p = +$('fb').value, v = +$('fv').value / 100, obj = p * B.btcOferta / B.oferta, a = Math.log(mu) / Math.log(1 + v);
   put('ob', 'USD ' + num(p)); put('ov', num(v * 100) + '%'); put('fx', 'USD ' + num(obj));
   put('fy', `por ETH para igualar a bitcoin a ese precio: ${num(obj / B.precio, 1)} veces el actual. Partiendo de la relación de hoy y creciendo ${num(v * 100)}% más que bitcoin cada año, el cruce llegaría en ${num(a, 1)} años.`);
 };
-['cg', 'cr', 'ct', 'cl'].forEach((i) => $(i).addEventListener('input', cal)); ['fb', 'fv'].forEach((i) => $(i).addEventListener('input', cru)); cal(); cru();
-const arg = (l) => l.map((a) => `<article class="arg"><h3>${e(a.t)}</h3><p>${x(a.e)}${a.url ? ` <a href="${e(a.url)}">${e(a.s)}</a>` : ''}</p><p class="c"><b>La objeción:</b> ${x(a.o)}</p><p class="c"><b>Lo confirmaría:</b> ${x(a.p)}</p></article>`).join('');
-put('opt', arg(DATA.optimistas)); put('pes', arg(DATA.pesimistas));
-put('r2', DATA.r2.map((r, i) => `<div class="bar ${i ? '' : 'hot'}"><span>${e(r[0])}</span><b>${r[1]}%</b><div class="tr"><i style="width:${r[1]}%"></i></div></div>`).join(''));
-put('cond', DATA.condiciones.map((c, i) => `<li><h3>${i + 1}. ${e(c.t)}</h3><p>${x(c.x)}</p><p>${x(c.h)}</p></li>`).join(''));
-put('ft', `<table><thead><tr><th></th><th>Hoy</th><th>En el cruce</th></tr></thead><tbody>${[
-  ['Precio de ETH, con bitcoin quieto', 'USD ' + K.precio, 'USD ' + K.flip],
-  ['Precio de ETH en bitcoins', num(B.precio / B.btc, 3), num(B.btcOferta / B.oferta, 3)],
-  ['Años de comisiones que vale', K.multh, num(capB / com)],
-  ['Crecimiento anual de comisiones que descuenta', K.ginv + '%', num(inv(flip, .12) * 100) + '%'],
-  ['Comisiones anuales para valer 25 veces lo que cobra, en millones de USD', num(com / 1e6), num(capB / 25 / 1e6)],
-  ['Fracción del valor del oro', K.poro + '%', K.pbtc + '%']
-].map((r) => `<tr><td>${r[0]}</td><td data-l="Hoy">${r[1]}</td><td data-l="En el cruce"><b>${r[2]}</b></td></tr>`).join('')}</tbody></table>`);
-put('tab', `<table><thead><tr><th>Indicador</th><th>Ahora</th><th>Antes</th><th>Fecha y fuente</th><th>Revisamos el análisis si</th></tr></thead><tbody>${DATA.indicadores.map((r) => {
-  const f = (v) => e(r.pre) + val(v, r.d), out = (r.lo !== null && r.v < r.lo) || (r.hi !== null && r.v > r.hi);
-  const reg = [r.lo !== null ? `baja de ${val(r.lo, r.d)}` : '', r.hi !== null ? `supera ${val(r.hi, r.d)}` : ''].filter(Boolean).join(' o ');
-  return `<tr><td>${e(r.n)}</td><td data-l="Ahora"><b>${f(r.v)}${e(r.u)}</b></td><td data-l="Antes">${r.ant === null ? 'Primer dato' : f(r.ant)}</td><td data-l="Fecha y fuente">${e(r.f)}, <a href="${e(r.url)}">${e(r.s)}</a></td><td data-l="Revisamos si">${out ? '<b style="color:var(--hot)">Ya ocurrió: </b>' : ''}${reg}</td></tr>`; }).join('')}</tbody></table>`);
 
-put('nov', DATA.novedades.map((n) => { const [d, m, y] = dm(n.f); return `<li><span class="t">${d} ${m} ${y}</span><a href="${e(n.url)}">${e(n.t)}</a><p>${e(n.x)}</p></li>`; }).join(''));
-{
-  const h = new Date(), hoy = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
-  const pr = DATA.agenda.filter((a) => a.f >= hoy);
+/* tendencias: compara el último punto con el más cercano a doce meses antes (entre 8 y 16) o, si no hay, con el primero */
+const tm = (f) => { const p = f.split('-').map(Number); return p[0] + (p[1] - 1) / 12; };
+const tend = (r) => {
+  const h = r.h, u = h[h.length - 1], c = h.slice(0, -1).filter((p) => Math.abs(tm(u[0]) - tm(p[0]) - 1) < .36).sort((a, b) => Math.abs(tm(u[0]) - tm(a[0]) - 1) - Math.abs(tm(u[0]) - tm(b[0]) - 1))[0] || h[0];
+  const pp = r.u.startsWith('%'), dif = u[1] - c[1], rel = dif / Math.abs(c[1]), sube = dif > 0, igual = Math.abs(rel) < .03;
+  const cu = pp ? `${sube ? '+' : '−'}${val(Math.abs(dif), 2)} puntos` : `${sube ? '+' : '−'}${num(Math.abs(rel) * 100)}%`;
+  return {t: igual ? 'Casi sin cambios' : `${sube ? '↑ Sube' : '↓ Baja'}: ${cu}`, desde: `desde ${my(c[0])}`, c: igual || !r.fav ? 'soft' : (sube ? 1 : -1) === r.fav ? 'sky' : 'hot'};
+};
+const chispa = (r, col) => {
+  const h = r.h, a = tm(h[0][0]), z = tm(h[h.length - 1][0]), vs = h.map((p) => p[1]), mn = Math.min(0, ...vs), mx = Math.max(...vs);
+  const X = (f) => 6 + (tm(f) - a) / (z - a) * 288, Y = (v) => 78 - (v - mn) / (mx - mn) * 66, P = h.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`);
+  return `<svg viewBox="0 0 300 104" role="img" aria-label="Evolución de ${e(r.n)}: ${h.length} datos entre ${my(h[0][0])} y ${my(h[h.length - 1][0])}"><path d="M6 ${Y(0)}H294" class="gr"/><path d="M${X(h[0][0])} ${Y(0)}L${P.join('L')}V${Y(0)}Z" fill="var(--${col})" opacity=".14"/><path d="M${P.join('L')}" fill="none" stroke="var(--${col})" stroke-width="2.5" stroke-linejoin="round"/>${h.map((p, i) => h.length < 8 || i === h.length - 1 ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--${col})"/>` : '').join('')}<text x="6" y="100" class="tx" font-size="13">${my(h[0][0])}: ${val(h[0][1], r.d)}</text><text x="294" y="100" class="tx" font-size="13" text-anchor="end">${my(h[h.length - 1][0])}</text></svg>`;
+};
+
+/* todo lo que cambia con el nivel */
+const textos = () => {
+  put('hoy', x(['Hoy un ETH cuesta <USD {precio}>. Según a quién le preguntes, debería valer entre <USD {min}> y <USD {max}>.', 'Precio: <USD {precio}>. Estimaciones centrales: de <USD {min}> a <USD {max}>.']).replace(/&#60;(.+?)&#62;/g, '<b style="white-space:nowrap">$1</b>'));
+  let g = '';
+  put('mds', MO.map((m) => { const d = (m.r[1] / B.precio - 1) * 100, h = m.gr === g ? '' : `<h3 class="gh" style="color:${GR[m.gr][1]}">${e(GR[m.gr][0])}</h3>`; g = m.gr;
+    return `${h}<article class="md" style="--g:${GR[m.gr][1]}"><div><h3>${e(m.n)}</h3><p>${e(m.q)}</p><div class="r">USD ${num(m.r[1])}</div><p class="dif">${Math.abs(d) < 3 ? 'Casi igual que el precio de hoy' : `${num(Math.abs(d))}% ${d < 0 ? 'menos' : 'más'} que el precio de hoy`}</p><span class="small">${m.r[0] === m.r[2] ? 'Una sola estimación, sin rango' : `Rango: ${num(m.r[0])} a ${num(m.r[2])}`}</span></div><div><h4>${e(['Por qué tiene sentido', 'Fundamento'])}</h4><p>${x(m.a)}</p><div class="no"><h4>${e(['Por qué puede fallar', 'Crítica'])}</h4><p>${x(m.b)}</p></div>${esp() ? `<p class="fx">${x(m.fx)}</p>` : ''}</div></article>`; }).join(''));
+  const arg = (l) => l.map((a) => `<article class="arg"><h3>${e(a.t)}</h3><p>${x(a.e)}${a.url ? ` <a href="${e(a.url)}">${e(a.s)}</a>` : ''}</p><p class="c"><b>${e(['Pero…', 'Objeción:'])}</b> ${x(a.o)}</p><p class="c"><b>${e(['Le daría la razón:', 'La confirmaría:'])}</b> ${x(a.p)}</p></article>`).join('');
+  put('opt', arg(DATA.optimistas)); put('pes', arg(DATA.pesimistas));
+  document.querySelectorAll('.r2').forEach((n) => { n.innerHTML = DATA.r2.map((r, i) => `<div class="bar ${i ? '' : 'hot'}"><span>${e(r[0])}</span><b>${r[1]}%</b><div class="tr"><i style="width:${r[1]}%"></i></div></div>`).join(''); });
+  put('cond', DATA.condiciones.map((c, i) => `<li><h3>${i + 1}. ${e(c.t)}</h3><p>${x(c.x)}</p><p>${x(c.h)}</p></li>`).join(''));
+  put('ft', `<table><thead><tr><th></th><th>Hoy</th><th>En el cruce</th></tr></thead><tbody>${[
+    ['Precio de ETH, con bitcoin quieto', 'USD\u00a0' + K.precio, 'USD\u00a0' + K.flip],
+    [['Cuántos bitcoins vale un ETH', 'Precio de ETH en BTC'], num(B.precio / B.btc, 3), num(B.btcOferta / B.oferta, 3)],
+    [['Todo el ETH comparado con todo el oro', 'Fracción de la capitalización del oro'], K.poro + '%', K.pbtc + '%'],
+    [['Años de comisiones que vale', 'Capitalización ÷ comisiones anuales'], K.multh, num(capB / com)],
+    ...(esp() ? [['Crecimiento anual de comisiones implícito (10 años, r = 12%)', K.ginv + '%', num(inv(flip, .12) * 100) + '%'], ['Comisiones anuales para un múltiplo de 25, en millones de USD', num(com / 1e6), num(capB / 25 / 1e6)]] : [])
+  ].map((r) => `<tr><td>${e(r[0])}</td><td data-l="Hoy">${r[1]}</td><td data-l="En el cruce"><b>${r[2]}</b></td></tr>`).join('')}</tbody></table>`);
+  put('tds', DATA.tendencias.map((r) => { const t = tend(r), u = r.h[r.h.length - 1];
+    return `<article class="card td"><h3>${e(r.n)}</h3><div class="mid">${e(r.pre)}${val(u[1], r.d)}<small>${e(r.u)}</small></div><p class="te" style="color:var(--${t.c})">${t.t}${t.t[0] === 'C' ? '' : ' '}<span>${t.desde}</span></p>${chispa(r, t.c)}<p>${x(r.q)}</p><p class="small">${e(r.f)}, <a href="${e(r.url)}">${e(r.s)}</a>.${r.nota ? ' ' + e(r.nota) : ''}</p></article>`; }).join(''));
+  put('nov', DATA.novedades.map((n) => { const [d, m, y] = dm(n.f); return `<li><span class="t">${d} ${m} ${y}</span><a href="${e(n.url)}">${e(n.t)}</a><p>${e(n.x)}</p></li>`; }).join(''));
+  const h = new Date(), hoy = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`, pr = DATA.agenda.filter((a) => a.f >= hoy);
   put('ag', pr.length ? pr.map((a) => { const [d, m] = dm(a.f); return `<li><span class="dia">${a.ap ? '≈' : ''}${d}<small>${m}</small></span><div><b>${e(a.t)}</b><p>${e(a.x)}</p></div></li>`; }).join('') : '<li style="display:block">Sin fechas confirmadas por ahora.</li>');
-}
+  const hip = (t, l, c) => `<div class="card ${c}"><div class="big ${c ? 'h' : ''}">${prom(l)}<span style="font-size:.35em;letter-spacing:0"> de 100</span></div><h3 style="margin:8px 0 18px">${t}</h3><div class="bars">${l.map((r) => `<div class="bar"><span>${e(r[0])}</span><b>${r[1]}</b><div class="tr"><i style="width:${r[1]}%"></i></div><span class="d">${e(r[2])}</span></div>`).join('')}</div></div>`;
+  put('hip', hip('Promesas tecnológicas', DATA.tecnologicas, '') + hip('Promesas económicas', DATA.economicas, 'hot'));
+};
+put('stamp', `Actualizado el ${e(DATA.actualizado)}`);
 const cols = (id, k, d) => { const mx = Math.max(...DATA.anual.map((r) => r[k])); put(id, DATA.anual.map((r) => `<div class="${r[0] === '2021' || r[0] === '2026' ? 'k' : ''}"><span>${num(r[k], d)}</span><i style="height:${r[k] / mx * 74}%"></i><span>${r[0]}</span></div>`).join('')); };
 cols('c1', 1, 0); cols('c2', 2, 1);
-const hip = (t, l, c) => `<div class="card ${c}"><div class="big ${c ? 'h' : ''}">${prom(l)}<span style="font-size:.35em;letter-spacing:0"> de 100</span></div><h3 style="margin:8px 0 18px">${t}</h3><div class="bars">${l.map((r) => `<div class="bar"><span>${e(r[0])}</span><b>${r[1]}</b><div class="tr"><i style="width:${r[1]}%"></i></div><span class="d">${e(r[2])}</span></div>`).join('')}</div></div>`;
-put('hip', hip('Promesas tecnológicas', DATA.tecnologicas, '') + hip('Promesas económicas', DATA.economicas, 'hot'));
 put('cam', DATA.cambios.map((c) => `<li><span class="t">${e(c.f)}</span><b>${e(c.t)}</b><p>${e(c.x)}</p></li>`).join(''));
 put('src', DATA.fuentes.map((f) => `<li><a href="${e(f[1])}">${e(f[0])}</a></li>`).join(''));
 
 /* gráficos dibujados al ancho real */
+const svg = (w, H, t, s) => `<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="${e(t)}" font-size="${w < 620 ? 13 : 15}">${s}</svg>`;
+let escala = null;
 const mod = () => {
-  const w = $('mod').clientWidth, m = w < 620, L = m ? 8 : 190, Rr = w - 62, rh = m ? 52 : 42, H = MO.length * rh + 74, x = (v) => L + (Math.log10(v) - 1) / 2.75 * (Rr - L), P = B.precio;
-  let s = `<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="Valor teórico de ETH según nueve modelos" font-size="15">`;
-  for (const t of [10, 100, 1000]) s += `<path d="M${x(t)} 34V${H - 28}" stroke="#cbdde4"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle" fill="#476173">${num(t)}</text>`;
-  s += `<path d="M${x(P)} 34V${H - 28}" stroke="#0d2536" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${x(P)}" y="22" text-anchor="middle" font-weight="700" fill="#0d2536">Precio: ${num(P)}</text>`;
-  s += MO.map((o, i) => { const r = [o.n, ...o.r], y = 44 + i * rh + (m ? 34 : 20), c = o.ing ? '#c8431f' : '#17698f';
-    return `<text x="${m ? 8 : 0}" y="${m ? y - 14 : y + 5}" fill="#0d2536" ${m ? 'stroke="#fff" stroke-width="4" paint-order="stroke"' : ''}>${e(r[0])}</text><path d="M${x(r[1])} ${y}H${x(r[3]) + .1}" stroke="${c}" stroke-width="8" stroke-linecap="round" opacity=".35"/><circle cx="${x(r[2])}" cy="${y}" r="7" fill="${c}"/><text x="${x(r[3]) + 12}" y="${y + 5}" font-weight="700" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${num(r[2])}</text>`; }).join('');
-  put('mod', s + '</svg>');
+  const w = $('mod').clientWidth, m = w < 620, lg = (escala || (esp() ? 'log' : 'lin')) === 'log', A = m ? 4 : 250, Z = w - (m ? 24 : 34), rh = m ? 46 : 38, P = B.precio, top = 34;
+  const mx = Math.max(10000, Math.ceil(Math.max(...MO.map((o) => o.r[2])) / 2000) * 2000), dec = Math.log10(mx) - 1;
+  const X = (v) => lg ? A + Math.max(0, Math.log10(v) - 1) / dec * (Z - A) : A + v / mx * (Z - A), H = top + MO.length * rh + 40, bt = H - 26;
+  let s = '';
+  const lin = (v, may, rot) => { s += `<path d="M${X(v)} ${top}V${bt}" class="${may ? 'gM' : 'gr'}"/>${rot ? `<text x="${X(v)}" y="${H - 6}" text-anchor="middle" class="tx">${num(v)}</text>` : ''}`; };
+  if (lg) for (let p = 10; p <= mx; p *= 10) for (let k = 1; k < 10 && p * k <= mx; k++) lin(p * k, k === 1, k === 1 || (!m && (k === 2 || k === 5)));
+  else for (let v = 0; v <= mx; v += mx / 10) { const i = Math.round(v / (mx / 10)); lin(v, i % 2 === 0, i % 2 === 0 || !m); }
+  s += `<path d="M${X(P)} ${top - 6}V${bt}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(P)}" y="20" text-anchor="middle" font-weight="700" class="ti">Precio hoy: ${num(P)}</text>`;
+  s += MO.map((o, i) => { const y = top + i * rh + (m ? 32 : 20), c = GR[o.gr][1];
+    return `${i && MO[i - 1].gr !== o.gr ? `<path d="M0 ${top + i * rh}H${w}" class="gM"/>` : ''}<text x="0" y="${m ? y - 13 : y + 5}" class="ti" ${m ? 'stroke="var(--panel)" stroke-width="4" paint-order="stroke"' : ''}>${e(o.n)}</text><path d="M${X(o.r[0])} ${y}H${X(o.r[2]) + .1}" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".32"/><circle cx="${X(o.r[1])}" cy="${y}" r="7" fill="${c}"/><text x="${X(o.r[2]) + 13}" y="${y + 5}" font-weight="700" fill="${c}" stroke="var(--panel)" stroke-width="4" paint-order="stroke">${num(o.r[1])}</text>`; }).join('');
+  put('mod', svg(w, H, 'Valor de ETH según nueve modelos, en dólares', s));
+  put('escn', lg ? 'En esta escala cada línea gruesa vale diez veces más que la anterior, para que se distingan los valores chicos.' : 'En esta escala la distancia es proporcional a los dólares.');
+  document.querySelectorAll('[data-escala]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.escala === 'log') === lg)));
 };
 const met = () => {
-  const w = $('met').clientWidth, D = DATA.metcalfe, n = D.precio.length - 1, H = w < 620 ? 300 : 400, x = (i) => 46 + i / n * (w - 62), y = (v) => H - 34 - (Math.log10(v) - .8) / 3 * (H - 74);
-  const ln = (l) => l.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
-  let s = `<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="Precio de ETH y precio que sugiere la cantidad de usuarios, 2017 a 2026" font-size="14">`;
-  s += `<rect x="${x(20)}" y="26" width="${x(n) - x(20)}" height="${H - 60}" fill="#ff8a6b" opacity=".1"/><text x="${x(20) + 8}" y="${H - 74}" fill="#ffb9a5" font-weight="600">Desde 2022</text>`;
-  for (const t of [10, 100, 1000]) s += `<path d="M46 ${y(t)}H${w - 16}" stroke="#285270"/><text x="38" y="${y(t) + 5}" text-anchor="end" fill="#bcd5e3">${num(t)}</text>`;
-  for (let i = 0; i <= n; i += w < 620 ? 8 : 4) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#bcd5e3">${D.desde + i / 4}</text>`;
-  s += `<path d="${ln(D.modelo)}" fill="none" stroke="#8fd0ea" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${ln(D.precio)}" fill="none" stroke="#f6b40e" stroke-width="3" stroke-linejoin="round"/>`;
-  s += `<text x="${x(10)}" y="${y(129) + 30}" text-anchor="middle" fill="#f6b40e" font-weight="700">Precio real</text><text x="${x(3)}" y="${y(1159) - 14}" fill="#8fd0ea" font-weight="700">${w < 620 ? 'Según usuarios' : 'Lo que sugieren los usuarios'}</text>`;
-  put('met', s + '</svg>');
+  const w = $('met').clientWidth, D = DATA.metcalfe, m = w < 620, n = D.precio.length, H = m ? 300 : 350, A = m ? 62 : 118, T = 14, bt = H - 28, md = (T + bt) / 2, bw = (w - A - 4) / n;
+  const R = D.precio.map((p, i) => p / D.modelo[i]), mx = Math.max(4.4, ...R, ...R.map((r) => 1 / r)), Y = (r) => md - Math.log(r) / Math.log(mx) * (md - T);
+  let s = '';
+  for (const [r, t, c] of [[4, '×4', 'El cuádruple'], [2, '×2', 'El doble'], [1, 'Igual', 'Lo que sugieren'], [.5, '÷2', 'La mitad'], [.25, '÷4', 'La cuarta parte']]) s += `<path d="M${A} ${Y(r)}H${w}" class="${r === 1 ? 'gI' : 'gr'}"/><text x="${A - 10}" y="${Y(r) + 5}" text-anchor="end" class="${r === 1 ? 'ti' : 'tx'}" ${r === 1 ? 'font-weight="700"' : ''}>${m || esp() ? t : c}</text>`;
+  R.forEach((r, i) => { const y = Y(r); s += `<rect x="${(A + i * bw + 1).toFixed(1)}" y="${Math.min(y, md).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${Math.max(2, Math.abs(y - md)).toFixed(1)}" rx="2" fill="var(--${r > 1 ? 'hot' : 'sky'})"/>`;
+    if (i % 4 === 0 && (!m || i % 8 === 0)) s += `<path d="M${A + i * bw} ${T}V${bt + 5}" class="gr"/><text x="${A + i * bw + 3}" y="${H - 6}" class="tx">${D.desde + i / 4}</text>`; });
+  put('met', svg(w, H, 'Precio de ETH dividido por el valor que sugiere la cantidad de usuarios, por trimestre', s));
+};
+const nube = () => {
+  const w = $('nube').clientWidth; if (!w) return;
+  const D = DATA.metcalfe.nube, H = 330, A = 46, a0 = Math.log(15), a1 = Math.log(1300), b0 = Math.log(.8), b1 = Math.log(700), X = (v) => A + (Math.log(v) - a0) / (a1 - a0) * (w - A - 8), Y = (v) => H - 46 - (Math.log(v) - b0) / (b1 - b0) * (H - 76);
+  let s = '';
+  for (const t of [20, 50, 100, 200, 500, 1000]) s += `<path d="M${X(t)} 28V${H - 46}" class="gr"/><text x="${X(t)}" y="${H - 28}" text-anchor="middle" class="tx">${num(t)}</text>`;
+  for (const t of [1, 10, 100]) s += `<path d="M${A} ${Y(t)}H${w - 8}" class="gr"/><text x="${A - 8}" y="${Y(t) + 5}" text-anchor="end" class="tx">${t}</text>`;
+  const aj = (k) => Math.exp(3.237 + 1.708 * Math.log(k * 1e3)) / 1e9;
+  s += `<path d="M${X(25)} ${Y(aj(25))}L${X(1100)} ${Y(aj(1100))}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>` + D.map((p, i) => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5" fill="var(--${i < 60 ? 'sky' : 'sol'})" opacity=".85"/>`).join('');
+  s += `<text x="${w - 8}" y="${H - 6}" text-anchor="end" class="tx">Direcciones activas por día, en miles</text><text x="0" y="14" class="tx">Capitalización, en miles de millones de USD</text>`;
+  put('nube', svg(w, H, 'Direcciones activas y capitalización de ETH por mes, en dos períodos', s));
 };
 const fl = () => {
-  const w = $('fl').clientWidth, D = [...DATA.relacion.v, cap / capB * 100], n = D.length - 1, H = w < 620 ? 280 : 360, px = (i) => 46 + i / (n + 1) * (w - 100), y = (v) => H - 34 - v / 100 * (H - 64);
-  let s = `<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="ETH como porcentaje de bitcoin, 2016 a 2026" font-size="14">`;
-  for (const t of [0, 25, 50, 75]) s += `<path d="M46 ${y(t)}H${w - 16}" stroke="#285270"/><text x="38" y="${y(t) + 5}" text-anchor="end" fill="#bcd5e3">${t}%</text>`;
-  s += `<path d="M46 ${y(100)}H${w - 16}" stroke="#ff8a6b" stroke-width="2.5"/><text x="52" y="${y(100) + 20}" fill="#ffb9a5" font-weight="700">100%: el cruce</text>`;
-  for (let i = 0; i <= n; i += w < 620 ? 8 : 4) s += `<text x="${px(i)}" y="${H - 10}" text-anchor="middle" fill="#bcd5e3">${DATA.relacion.desde + i / 4}</text>`;
+  const w = $('fl').clientWidth, D = [...DATA.relacion.v, cap / capB * 100], n = D.length - 1, H = w < 620 ? 280 : 340, px = (i) => 46 + i / (n + 1) * (w - 100), y = (v) => H - 34 - v / 100 * (H - 64);
+  let s = '';
+  for (const t of [0, 25, 50, 75]) s += `<path d="M46 ${y(t)}H${w - 16}" class="gr"/><text x="38" y="${y(t) + 5}" text-anchor="end" class="tx">${t}%</text>`;
+  s += `<path d="M46 ${y(100)}H${w - 16}" stroke="var(--hot)" stroke-width="2.5"/><text x="52" y="${y(100) + 20}" fill="var(--hot)" font-weight="700">100%: el cruce</text>`;
+  for (let i = 0; i <= n; i += w < 620 ? 8 : 4) s += `<text x="${px(i)}" y="${H - 10}" text-anchor="middle" class="tx">${DATA.relacion.desde + i / 4}</text>`;
   const P = D.map((v, i) => `${px(i === n ? n + 1 : i).toFixed(1)} ${y(v).toFixed(1)}`);
-  s += `<path d="M${px(0)} ${y(0)}L${P.join('L')}V${y(0)}Z" fill="#8fd0ea" opacity=".18"/><path d="M${P.join('L')}" fill="none" stroke="#8fd0ea" stroke-width="3" stroke-linejoin="round"/>`;
-  s += `<circle cx="${px(n + 1)}" cy="${y(D[n])}" r="6" fill="#f6b40e"/><text x="${px(n + 1) + 5}" y="${y(D[n]) - 14}" text-anchor="middle" fill="#f6b40e" font-weight="700" font-size="16">${K.ratio}%</text>`;
-  put('fl', s + '</svg>');
+  s += `<path d="M${px(0)} ${y(0)}L${P.join('L')}V${y(0)}Z" fill="var(--sky)" opacity=".15"/><path d="M${P.join('L')}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<circle cx="${px(n + 1)}" cy="${y(D[n])}" r="6" fill="var(--hot)"/><text x="${px(n + 1) + 5}" y="${y(D[n]) - 14}" text-anchor="middle" fill="var(--hot)" font-weight="700" font-size="16">${K.ratio}%</text>`;
+  put('fl', svg(w, H, 'ETH como porcentaje de bitcoin, 2016 a 2026', s));
 };
-let lw = 0;
-const draw = () => { if (innerWidth === lw) return; lw = innerWidth; mod(); met(); fl(); };
-draw(); addEventListener('resize', draw);
+const graficos = () => { mod(); met(); nube(); fl(); };
+
+/* nivel de lectura: se recuerda y se puede compartir con ?nivel=especializado */
+const nivel = (v, guardar) => {
+  const ref = [...document.querySelectorAll('main > section')].find((n) => n.getBoundingClientRect().bottom > 90), y = ref.getBoundingClientRect().top;
+  raiz.dataset.nivel = v; textos(); graficos();
+  document.querySelectorAll('[data-pone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pone === v)));
+  if (!guardar) return;
+  scrollBy({top: ref.getBoundingClientRect().top - y, behavior: 'instant'});
+  try { localStorage.setItem('nivel', v); } catch (_) { /* sin almacenamiento */ }
+  try { const u = new URL(location.href); if (u.searchParams.has('nivel')) { u.searchParams.set('nivel', v); history.replaceState(null, '', u); } } catch (_) { /* vista previa */ }
+};
+document.querySelectorAll('[data-pone]').forEach((b) => b.addEventListener('click', () => nivel(b.dataset.pone, true)));
+document.querySelectorAll('[data-escala]').forEach((b) => b.addEventListener('click', () => { escala = b.dataset.escala; mod(); }));
+['fb', 'fv'].forEach((i) => $(i).addEventListener('input', cru)); cru();
+nivel(raiz.dataset.nivel, false);
+let lw = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; graficos(); } });
+new IntersectionObserver((en) => { $('nf').hidden = en[0].isIntersecting; }).observe($('nh'));
 $('idx').querySelector('nav').addEventListener('click', () => { $('idx').open = false; });
 addEventListener('keydown', (k) => { if (k.key === 'Escape') $('idx').open = false; });
 }
