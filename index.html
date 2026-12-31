@@ -57,7 +57,7 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0b2438 0%,#14496a 38%,#4b8ea6 62%,#f0b48c 84%,#f9d7a4 100%);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,36,56,.82) 0,rgba(11,36,56,.6) 34%,transparent 62%)}
 .htxt{position:relative;z-index:1;padding:clamp(66px,11vh,120px) max(5vw,16px,(100vw - 1240px)/2) 28px}
-.hero h1{font-size:clamp(34px,min(5vw,9vh),76px);max-width:11ch}
+.hero h1{font-size:clamp(34px,min(5vw,9vh),76px);max-width:15ch}
 .hero .lead{color:#e4f2f8;margin-top:14px;max-width:44ch}
 .hoy{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin:12px 0 0;max-width:44ch}
 .hoy b{color:#ffd159}
@@ -80,7 +80,7 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .idx summary::-webkit-details-marker{display:none}
 .idx nav{margin-top:8px;width:min(320px,calc(100vw - 24px));max-height:78vh;overflow:auto;background:var(--bg2);border:1px solid var(--rule);border-radius:18px;padding:8px 20px}
 .idx nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none;border-top:1px solid var(--rule)}
-.idx nav a:first-child{border:0}.idx nav a:hover{color:var(--sky)}
+.idx nav a:first-child,[data-nivel=especializado] .idx nav a:nth-child(2){border:0}.idx nav a:hover{color:var(--sky)}
 
 /* nivel de lectura */
 [data-nivel=basico] .esp,[data-nivel=especializado] .bas{display:none!important}
@@ -89,6 +89,13 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .nf{position:fixed;top:14px;right:calc(max(2vw,12px) + 118px);z-index:19}.nf[hidden]{display:none}.nf button[aria-pressed=true]{background:var(--sol);color:#0d2536}
 @media(max-width:420px){.nf button{padding:0 10px;font-size:14px}}
+
+/* qué es */
+.capas{display:grid;gap:8px}.capas div{border-radius:16px;padding:16px 20px}.capas b{display:block;font-family:var(--disp);font-size:21px;line-height:1.2}.capas span{font-size:16px;line-height:1.45;display:block;margin-top:2px}
+.c1{background:var(--panel);border:1px solid var(--rule)}.c2{background:#8fd0ea;color:#0b2438}.c3{background:var(--sol);color:#0b2438}
+.sub{font-size:28px;font-weight:800;margin-top:44px}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}.pasos>div{border-top:4px solid var(--p);padding-top:12px}.pasos b{color:var(--p)}.pasos h4{font:700 20px/1.2 var(--disp);letter-spacing:-.02em;margin:2px 0 6px}.pasos p{font-size:16px;margin:0}
+@media(max-width:860px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pasos{grid-template-columns:minmax(0,1fr)}}
 
 /* análisis */
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:12px}.cab h3{margin:0}
@@ -153,13 +160,13 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 <header class="top"><a class="brand" href="#inicio"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#8fd0ea"/><path d="M12 4l5 8-5 3-5-3z" fill="#8fd0ea"/><path d="M12 17l5-3-5 6-5-6z" fill="#f6b40e"/></svg>Ethereum Radar</a></header>
 <div class="nf noche" id="nf" hidden><div class="seg" role="group" aria-label="Nivel de lectura"><button type="button" data-pone="basico">Básico</button><button type="button" data-pone="especializado">Especializado</button></div></div>
 <details class="idx noche" id="idx"><summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h10" stroke="#8fd0ea" stroke-width="1.8" stroke-linecap="round"/></svg>Índice</summary>
-<nav aria-label="Secciones"><a href="#valor">Los nueve modelos</a><a href="#usuarios">Usuarios y precio</a><a href="#brecha">Uso e ingresos</a><a href="#debate">Optimistas y pesimistas</a><a href="#flip">¿Puede superar a Bitcoin?</a><a href="#tendencias">Hacia dónde va cada dato</a><a href="#ultimo">Lo último y lo que viene</a><a href="#promesas">Las promesas</a><a href="#metodo">Cómo trabajamos</a></nav></details>
+<nav aria-label="Secciones"><a class="bas" href="#que-es">Qué es Ethereum</a><a href="#valor">Los nueve modelos</a><a href="#usuarios">Usuarios y precio</a><a href="#brecha">Uso e ingresos</a><a href="#debate">Optimistas y pesimistas</a><a href="#flip">¿Puede superar a Bitcoin?</a><a href="#tendencias">Hacia dónde va cada dato</a><a href="#ultimo">Lo último y lo que viene</a><a href="#promesas">Las promesas</a><a href="#metodo">Cómo trabajamos</a></nav></details>
 
 <main>
 <section class="hero" id="inicio">
   <div class="htxt">
-    <h1>¿Cuánto vale Ethereum?</h1>
-    <p class="lead"><span class="bas">Nueve maneras de ponerle precio a ETH, su moneda, explicadas sin vueltas y con sus puntos débiles.</span><span class="esp">Nueve modelos de valuación de ETH con sus supuestos, su especificación y sus límites empíricos.</span></p>
+    <h1><span class="bas">Qué es Ethereum y cuánto vale</span><span class="esp">El valor de ether, modelo por modelo</span></h1>
+    <p class="lead"><span class="bas">Para qué sirve la red, qué es su moneda y nueve maneras de ponerle precio, explicadas sin vueltas.</span><span class="esp">Nueve formas de valuar ETH, contrastadas por sus supuestos, su especificación y su evidencia empírica.</span></p>
     <p class="hoy" id="hoy"></p>
     <div class="eleg" id="nh" role="group" aria-label="Nivel de lectura"><b>Elegí cómo leerlo</b><div class="ops"><button type="button" data-pone="basico"><b>Básico</b><span>Con palabras de todos los días</span></button><button type="button" data-pone="especializado"><b>Especializado</b><span>Con fórmulas y estadística</span></button></div></div>
     <p class="stamp" id="stamp"></p>
@@ -208,6 +215,52 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
     <g fill="#0a1d2c"><circle cx="1226" cy="452" r="8"/><path d="M1215 464q11-7 22 0l2 32h-7l-2 22h-8l-2-22h-7z"/><circle cx="1254" cy="446" r="9"/><path d="M1242 459q12-7 24 0l2 36h-8l-2 22h-8l-2-22h-8z"/></g>
   </svg>
 </section>
+
+<section class="band noche bas" id="que-es"><div class="wrap">
+  <h2>Ethereum en pocas palabras</h2>
+  <p class="lead">Es una red de miles de computadoras repartidas por el mundo que llevan, entre todas, un mismo registro. No tiene dueño ni un banco a cargo. En ese registro se puede guardar dinero y también programas que se cumplen solos.</p>
+  <div class="two">
+    <div class="capas" role="group" aria-label="Cómo se relacionan las aplicaciones, la red y la moneda"><div class="c1"><b>Las aplicaciones</b><span>Lo que usa la gente: dólares digitales, préstamos, ahorro, arte, juegos.</span></div><div class="c2"><b>Ethereum, la red</b><span>El registro compartido donde funcionan. Anota quién tiene qué y hace cumplir las reglas.</span></div><div class="c3"><b>Ether (ETH), la moneda</b><span>Paga cada operación y premia a quienes cuidan la red.</span></div></div>
+    <div><h3>Programas que se cumplen solos</h3><p>Pensá en una máquina expendedora: ponés la plata, elegís y sale la gaseosa, sin vendedor. Ethereum permite armar «máquinas» así para prestar, cambiar o repartir dinero. Se llaman contratos inteligentes.</p>
+    <h3 style="margin-top:20px">De dónde salió</h3><p>Lo propuso en 2013 Vitalik Buterin, un programador que tenía 19 años, y funciona desde julio de 2015. Bitcoin ya había mostrado que podía existir dinero sin bancos. La idea de Ethereum fue ir más allá: que se pudiera construir cualquier cosa sobre un registro así.</p></div>
+  </div>
+
+  <h3 class="sub">Ethereum no es lo mismo que ether</h3>
+  <p class="lead">Ethereum es la red. Ether, o ETH, es su moneda, y es lo que se compra y se vende. Sirve para tres cosas:</p>
+  <div class="three">
+    <div><h3>Pagar el uso</h3><p>Cada operación cuesta una comisión en ETH, como el combustible de un auto. Una parte de ese ETH se destruye.</p></div>
+    <div><h3>Cuidar la red</h3><p>Quienes revisan las operaciones dejan ETH en garantía. Si hacen trampa, lo pierden; si trabajan bien, cobran.</p></div>
+    <div><h3>Guardar valor</h3><p>Mucha gente lo compra como ahorro o inversión, o lo deja como garantía para pedir un préstamo.</p></div>
+  </div>
+  <p style="margin-top:14px;max-width:75ch">Comprar ETH no es comprar una acción. No hay una empresa detrás que reparta ganancias, y por eso cuesta tanto decir cuánto vale.</p>
+
+  <div class="two">
+    <div><h3 class="lado">Qué busca</h3>
+      <p><b>Ser útil para cualquiera.</b> Que alcance con tener internet, sin pedir permiso ni abrir una cuenta en un banco.</p>
+      <p><b>Ser segura.</b> Que nadie pueda apagarla ni cambiar lo que ya quedó anotado.</p>
+      <p><b>Ser barata para millones.</b> Lo difícil es lograrlo sin que quede en manos de unos pocos.</p></div>
+    <div><h3 class="lado">En qué cree</h3>
+      <p><b>Neutralidad.</b> Las mismas reglas para todos, sin importar quién seas o dónde vivas.</p>
+      <p><b>Apertura.</b> El código es público: cualquiera puede leerlo, copiarlo o proponer cambios.</p>
+      <p><b>Autonomía.</b> Que cada persona pueda ser dueña de su dinero y sus datos sin depender de una empresa.</p></div>
+  </div>
+  <p style="margin-top:14px;max-width:75ch">Son ideales, no logros completos. Hoy, por ejemplo, tres empresas arman la mayoría de los bloques en los que se anotan las operaciones.</p>
+
+  <div class="card" style="margin-top:34px"><h3 class="lado">Por qué importa hoy</h3><p style="margin:0">Ether es la segunda criptomoneda por valor, después de bitcoin. La red principal de Ethereum procesa unos {ops} millones de operaciones por día y guarda USD {seguros} mil millones en dólares digitales, bonos y otros activos. Es una de las redes donde más se probó la idea de mover dinero con programas en vez de oficinas.</p></div>
+
+  <h3 class="sub">Qué podría cambiar</h3>
+  <p class="lead">De lo que ya pasa a lo que todavía es una promesa. El orden es una opinión nuestra.</p>
+  <div class="pasos">
+    <div style="--p:#8fd0ea"><b>Ya pasa</b><h4>Dólares que viajan solos</h4><p>Mandar dólares digitales a otro país en minutos, cualquier día y a cualquier hora.</p></div>
+    <div style="--p:#8fd0ea"><b>Está creciendo</b><h4>Inversiones digitales</h4><p>Bonos, fondos y acciones que se compran y venden en la red. Ya hay grandes empresas financieras probándolo.</p></div>
+    <div style="--p:#f6b40e"><b>Está por verse</b><h4>Programas que pagan</h4><p>Agentes de inteligencia artificial que compran y cobran por su cuenta. Por ahora mueven muy poco dinero.</p></div>
+    <div style="--p:#ff8a6b"><b>Es una promesa</b><h4>Más allá del dinero</h4><p>Identidad, votaciones o títulos de propiedad. Existen pruebas, pero casi todo el uso sigue siendo financiero.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Lo que puede salir mal</h3><p>Los programas pueden tener fallas y sufrir robos. Si perdés tu clave, nadie te devuelve la plata. Hay estafas, el precio cambia muchísimo y las leyes todavía se están escribiendo.</p></div>
+    <div><h3>Lo que falta responder</h3><p>Que Ethereum sea útil no quiere decir que su moneda tenga que subir. Ese es el tema del resto de la página: cuánto vale ETH y por qué nadie se pone de acuerdo.</p></div>
+  </div>
+</div></section>
 
 <section class="band luz" id="valor"><div class="wrap">
   <h2><span class="bas">Nueve maneras de ponerle precio</span><span class="esp">Nueve modelos de valuación</span></h2>
@@ -430,7 +483,7 @@ const DATA = {
   metcalfe: {desde: 2017, precio: [19,159,273,433,859,572,336,161,129,220,211,163,185,205,343,495,1546,2591,2855,4104,2933,2223,1515,1300,1589,1861,1757,1970,2916,3374,2794,3092,2670,2192,3941,3444,2392,2253], modelo: [8,75,212,581,1159,854,573,574,396,638,541,475,594,884,1187,1315,1567,2134,1412,1614,1563,1249,1302,1318,1170,1147,1032,1022,1371,1445,1172,1334,1559,1505,2002,2319,3845,2714], nube: [[17,0.9],[18,1.1],[32,3.1],[36,4.6],[70,11.3],[133,28.1],[133,20.6],[171,28.3],[178,28.2],[170,29.1],[234,34.2],[435,61.3],[591,105.4],[388,84.7],[330,61.2],[348,51.5],[407,67.2],[377,51.9],[314,46.4],[323,32.5],[268,23.1],[302,21.3],[311,17.3],[305,11.2],[260,13.2],[215,13.2],[267,14.3],[304,17.4],[323,23.3],[363,29.2],[315,26.5],[306,21.4],[285,20.0],[291,19.3],[275,18.8],[280,15.0],[260,17.1],[317,26.2],[385,17.7],[377,19.0],[393,23.0],[460,26.3],[513,29.0],[517,45.1],[442,41.4],[506,42.5],[553,55.3],[516,70.9],[573,137.5],[604,195.1],[580,199.8],[692,265.3],[764,365.0],[661,271.6],[604,249.0],[533,363.8],[536,391.6],[590,449.3],[621,523.3],[605,477.8],[583,360.7],[592,339.0],[611,340.9],[557,368.1],[545,260.5],[468,164.8],[557,162.9],[538,204.1],[524,178.8],[510,164.8],[536,156.3],[587,149.0],[529,176.7],[498,195.8],[496,201.9],[507,230.9],[459,222.2],[538,218.7],[450,227.6],[451,211.2],[512,194.9],[464,199.6],[445,239.2],[496,271.8],[523,285.4],[523,330.0],[620,435.7],[596,390.0],[576,397.3],[550,428.6],[532,393.4],[512,318.1],[480,296.8],[495,303.1],[545,375.3],[603,438.8],[565,401.1],[630,321.4],[608,243.1],[587,203.5],[581,287.0],[601,303.8],[653,390.3],[735,514.4],[703,525.7],[735,497.7],[721,388.4],[826,366.1],[1053,372.5],[1035,245.8],[986,253.1],[843,274.7],[831,273.5]]},
   tecnologicas: [['Programas que cualquiera puede usar',100,'En funcionamiento desde 2015'],['Base para monedas y finanzas',100,['Guarda USD 131.200 millones en dólares digitales','USD 131.200 millones en stablecoins']],['Dejar la minería',100,['Lo hizo en 2022 y casi no gasta energía','Completado en septiembre de 2022']],['ETH como combustible',75,['Se paga con ETH cada operación, aunque en algunas redes auxiliares no se nota','Paga cada operación en L1; en algunas L2 queda oculto']],[['Crecer sin trabarse','Escalar'],75,['Unos 25 millones de operaciones por día, repartidas en muchas redes','Unos 25 millones de transacciones diarias, pero fragmentadas entre L2']],[['Que nadie la controle','Ser neutral y descentralizada'],50,['Tres empresas arman la mayoría de los bloques de operaciones','Tres constructores arman la mayoría de los bloques']],['Usos no financieros',25,'Existen, pero casi todo el valor es financiero'],['Adopción masiva',25,['Unos 420.000 usuarios por día, contra 2,9 millones en Tron','420.000 direcciones diarias, contra 2,9 millones en Tron']]],
   economicas: [[['Que el dinero digital pase por ahí','Ser la capa de liquidación'],75,['Tiene más de la mitad de los dólares digitales, contando sus redes auxiliares, pero pierde terreno','53% de las stablecoins contando sus L2, aunque la cuota baja']],[['Que el uso le deje ganancias','Que el uso genere ingresos para ETH'],25,'Récord de uso con 98% menos comisiones que en 2021'],[['Que las redes auxiliares le paguen','Que las L2 le paguen'],25,['La ayudaron a crecer, pero le pagan casi nada','Escalaron la red, pero transfieren 1,4% de sus ingresos']],['Que haya cada vez menos ETH',0,'La cantidad subió 1,01 millones en 2026']],
-  cambios: [{f: '31 de diciembre de 2026', t: 'Dos niveles de lectura y evolución de cada dato', x: 'La página se puede leer en nivel básico o especializado. Salen la sección sobre la prima y la del flujo descontado a fondo. El tablero de límites pasa a mostrar historia y tendencia, y se rehacen los gráficos de modelos y de usuarios.'}, {f: '31 de diciembre de 2026', t: 'El sitio pasa a centrarse en la valuación', x: 'Sale el radar de alertas. Entran nueve modelos con su crítica, los argumentos de cada lado y el análisis del flippening. Se corrige ETH/BTC con el dato del 30 de diciembre.'}, {f: '30 de diciembre de 2026', t: 'Empieza el observatorio', x: 'Quedan fijadas la línea de base, los límites de alerta y los puntajes de las promesas.'}],
+  cambios: [{f: '31 de diciembre de 2026', t: 'El nivel básico empieza por qué es Ethereum', x: 'Se agrega una explicación de la red, la moneda, sus objetivos, sus ideales y su posible impacto. Cambian los títulos de la portada en los dos niveles.'}, {f: '31 de diciembre de 2026', t: 'Dos niveles de lectura y evolución de cada dato', x: 'La página se puede leer en nivel básico o especializado. Salen la sección sobre la prima y la del flujo descontado a fondo. El tablero de límites pasa a mostrar historia y tendencia, y se rehacen los gráficos de modelos y de usuarios.'}, {f: '31 de diciembre de 2026', t: 'El sitio pasa a centrarse en la valuación', x: 'Sale el radar de alertas. Entran nueve modelos con su crítica, los argumentos de cada lado y el análisis del flippening. Se corrige ETH/BTC con el dato del 30 de diciembre.'}, {f: '30 de diciembre de 2026', t: 'Empieza el observatorio', x: 'Quedan fijadas la línea de base, los límites de alerta y los puntajes de las promesas.'}],
   fuentes: [['BlackRock, comparación de siete redes (vía ValueWalk)','https://www.valuewalk.com/blackrock-smart-contract-blockchains-report/'],['Fortune, precio de bitcoin','https://fortune.com/article/price-of-bitcoin-12-30-2026/'],['Yahoo Finance, precio del oro','https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-30-110857560.html'],['Bitcoin.com, ingresos de los mineros en 2026','https://news.bitcoin.com/mining/bitcoin-mining-2026-year-survival-innovation-transformation/'],['DefiLlama, preparación cuántica de Bitcoin','https://defillama.com/quantum-readiness/bitcoin'],['Coinotag, fondos cotizados de ETH en 2026','https://en.coinotag.com/ethereum-eth-spot-etfs-2026-net-redemptions-1-74b'],['Flippening.org, seguimiento de la relación','https://flippening.org/'],['ethereum.org, hoja de ruta de Glamsterdam','https://ethereum.org/roadmap/glamsterdam/'],['Coin Metrics, datos históricos','https://raw.githubusercontent.com/coinmetrics/data/master/csv/eth.csv'],['Axis Intelligence, estadísticas de Ethereum','https://axis-intelligence.com/ethereum-statistics/'],['TokenPost, comisiones y oferta en 2026','https://www.tokenpost.com/news/investing/83993'],['DropsTab, transacciones y comisiones de 2026','https://news.dropstab.com/latest/ethereum-transactions-fees-2026'],['Castle Labs, economía de las segundas capas','https://castlelabs.io/research/l2-economics'],['ETHval, modelos de valuación','https://ethval.com/'],['TEM Journal, valuación con prima monetaria','https://www.temjournal.com/content/152/TEMJournalMay2026_1016_1024.pdf'],['CryptoCoinShow, agentes de IA','https://cryptocoinshow.com/research/ai-agents-onchain-year-end-2026/'],['Benzinga, informe de BlackRock','https://www.benzinga.com/crypto/cryptocurrency/26/12/64134014/blackrock-ethereum-tokenization'],['The Defiant, cuota de stablecoins (vía CryptoNews)','https://cryptonews.net/news/ethereum/33890169/'],['24/7 Wall St., stablecoins por red','https://247wallst.com/investing/cryptocurrency/2026/12/12/can-tron-and-solana-benefit-from-ethereums-shrinking-stablecoin-market-share/'],['Digiko, staking en agosto de 2026','https://digiko.io/crypto/ethereum-staking-hit-a-record-34-read-why-yields-fell'],['Spark, activos tokenizados en Ethereum','https://www.spark.money/research/ethereum-rwa-tokenization-dominance-analysis'],['Crypto Times, cuota de activos tokenizados','https://www.cryptotimes.io/2026/09/25/ethereum-leads-46b-tokenized-rwa-market-with-48-4-share/'],['MarketPilot, segundas capas en 2024','https://marketpilotdaily.com/ethereum-ultrasound-money-has-l2-scaling-broken-the-model/'],['Hekaton Trading, segundas capas en 2025','https://hekatontrading.substack.com/p/the-ethereum-bleed'],['Crypto Briefing, relés en 2022','https://cryptobriefing.com/51-of-ethereum-blocks-can-now-be-censored-its-time-for-flashbots-to-shut-down/'],['Blokz, relés en junio de 2026','https://www.blokz.dev/articles/the-excluded-transaction-focil-censorship-resistance-and-what-block-builders-can-deny-ai-agents']]
 };
 /* ===== fin de los datos ===== */
@@ -461,7 +514,7 @@ const GR = {ing: [['Como un negocio', 'Ingresos'], '#c8431f'], red: [['Como una 
 const MO = DATA.modelos.map((m) => ({...m, r: m.fijo || CALC[m.calc]()}));
 const flip = capB / B.oferta, gi = inv(B.precio, .12), mu = capB / cap;
 const bajos = MO.filter((m) => m.gr === 'ing').map((m) => (1 - m.r[1] / B.precio) * 100).sort((a, b) => a - b), cen = MO.map((m) => m.r[1]);
-const K = {precio: num(B.precio), min: num(Math.min(...cen)), max: num(Math.max(...cen)), bajo1: num(bajos[bajos.length - 1]), bajo2: num(bajos[0]), oro1: num(CALC.oro()[1]), ginv: num(gi * 100), com: num(com / 1e6), defi: num(B.defi, 1), seguros: num(B.seguros, 1), poro: num(cap / B.oro / 1e7, 2), pbtc: num(capB / B.oro / 1e7, 1), ratio: num(cap / capB * 100), mult: num(mu, 1), flip: num(flip), caida: num((1 - 1 / mu) * 100), btcmin: num(cap / B.btcOferta), mitad: num(mu / 2, 1), paridad: num(B.btcOferta / B.oferta, 3), multh: num(cap / com), fee81: num(capB / 81 / 1e9), seg25: num(B.staking / 3 * flip / .25 / 1e9), seg50: num(B.staking / 3 * flip / .5 / 1e9)};
+const K = {ops: num(DATA.anual[DATA.anual.length - 1][1] / 1e3, 1), precio: num(B.precio), min: num(Math.min(...cen)), max: num(Math.max(...cen)), bajo1: num(bajos[bajos.length - 1]), bajo2: num(bajos[0]), oro1: num(CALC.oro()[1]), ginv: num(gi * 100), com: num(com / 1e6), defi: num(B.defi, 1), seguros: num(B.seguros, 1), poro: num(cap / B.oro / 1e7, 2), pbtc: num(capB / B.oro / 1e7, 1), ratio: num(cap / capB * 100), mult: num(mu, 1), flip: num(flip), caida: num((1 - 1 / mu) * 100), btcmin: num(cap / B.btcOferta), mitad: num(mu / 2, 1), paridad: num(B.btcOferta / B.oferta, 3), multh: num(cap / com), fee81: num(capB / 81 / 1e9), seg25: num(B.staking / 3 * flip / .25 / 1e9), seg50: num(B.staking / 3 * flip / .5 / 1e9)};
 const tk = (s) => s.replace(/\{(\w+)\}/g, (m, k) => k in K ? K[k] : m), x = (s) => tk(e(s));
 { const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.includes('{')) w.currentNode.data = tk(w.currentNode.data); }
 
@@ -573,7 +626,8 @@ const nivel = (v, guardar) => {
   raiz.dataset.nivel = v; textos(); graficos();
   document.querySelectorAll('[data-pone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pone === v)));
   if (!guardar) return;
-  scrollBy({top: ref.getBoundingClientRect().top - y, behavior: 'instant'});
+  if (ref.offsetHeight) scrollBy({top: ref.getBoundingClientRect().top - y, behavior: 'instant'});
+  else $('valor').scrollIntoView({behavior: 'instant'});
   try { localStorage.setItem('nivel', v); } catch (_) { /* sin almacenamiento */ }
   try { const u = new URL(location.href); if (u.searchParams.has('nivel')) { u.searchParams.set('nivel', v); history.replaceState(null, '', u); } } catch (_) { /* vista previa */ }
 };

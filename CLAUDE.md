@@ -23,6 +23,7 @@ El lector elige **básico** (divulgación, palabras de todos los días, sin jerg
 
 - En `DATA`, un texto puede ser `'igual para los dos'` o `['básico', 'especializado']`. Todo texto nuevo con términos técnicos lleva las dos versiones.
 - En el HTML fijo, `class="bas"` y `class="esp"`.
+- La sección `#que-es` (qué es Ethereum, ether, objetivos, ideales, relevancia e impacto) existe solo en básico. El título de la portada es distinto en cada nivel.
 - En básico, explicá o evitá palabras como L2, staking, stablecoin, DeFi, R² o capitalización. En especializado, usá el término exacto y aclará método y límites.
 
 ### Datos
