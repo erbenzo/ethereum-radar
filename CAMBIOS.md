@@ -1,5 +1,6 @@
 # Cambios
 
+- **1 de enero de 2027. Datos en vivo, tendencias a 7, 20, 50 y 200 días y gráfico de modelos ampliado.** La página consulta fuentes públicas al entrar. El modelo 1 pasa a usar las direcciones activas de Coin Metrics, la misma fuente con la que se ajustó (de USD 1.603 a unos 2.530), y el 6 usa el precio realizado del día en lugar del de mayo de 2026 (de USD 2.189 a unos 1.901). Se numeran los modelos y se agregan cuatro tarjetas: usuarios, depósitos, precio realizado y oro.
 - **31 de diciembre de 2026. Siete modelos, ideales y petróleo digital.** Salen los dos modelos que valuaban a Ethereum como negocio (daban USD 51 y USD 236). La portada muestra el rango completo de los modelos. Se reescriben los ideales a partir del Mandato de la Fundación Ethereum y de Vitalik Buterin. Se cuenta cómo pasó la crítica del costo a las comisiones. Para el flippening, las comisiones dejan de figurar como condición necesaria.
 - **31 de diciembre de 2026. El nivel básico empieza por qué es Ethereum.** Se explican la red, la moneda, sus objetivos, sus ideales y su posible impacto. Cambian los títulos de la portada.
 - **31 de diciembre de 2026. Dos niveles de lectura y evolución de cada dato.** Salen la sección sobre la prima y la del flujo descontado a fondo. El tablero de límites pasa a mostrar historia y tendencia.
