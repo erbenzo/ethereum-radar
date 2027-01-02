@@ -34,7 +34,12 @@ El lector elige **básico** (divulgación, palabras de todos los días, sin jerg
 - **Datos en vivo:** al entrar, el bloque «en vivo» (al final del script) consulta Binance (si falla, Coinbase), Coin Metrics Community y DefiLlama, reemplaza valores de `base`, tarjetas, trimestres y meses en memoria, y redibuja. Si una fuente falla o da un valor absurdo (más de 8 veces arriba o abajo del de respaldo), queda el de `DATA`. Las tarjetas con `k` son las que se actualizan solas y muestran las ventanas de 7, 20, 50 y 200 días; en comisiones, operaciones y usuarios se comparan promedios de 7 días y se muestra el de 30.
 - `DATA.base` y las tarjetas con `k` son el respaldo: una vez por semana, igualá ese respaldo a lo que muestra la página en vivo y cambiá `actualizado`. A mano se cargan `staking`, `rwa`, `onzas` y las tarjetas sin `k`.
 - Unidades de `base`: están en el comentario que la precede. `seguros` y `oro` se calculan (`estables + rwa`; `onza × onzas`).
-- Las `{clave}` se calculan en el mapa `K`. Funcionan en el HTML fijo de `<main>` y en los textos de `modelos`, `optimistas`, `pesimistas`, `condiciones` y `tendencias.q` (no en títulos). En `novedades` y `agenda` se verían literales. No las reemplaces por números.
+- `correl`: correlación de rendimientos diarios a 90 días, al cierre de cada trimestre (Pearson sobre logaritmos). Se recalcula en vivo a 30, 90 y 200 días y agrega los trimestres que falten, hasta unos 11 meses atrás: guardá los cerrados al menos dos veces por año. `acciones` se carga a mano.
+- `mejoras`: línea de tiempo de las actualizaciones de la red. `c`, `s`, `ok`, `n` y `x` son hechos; `v` (qué puede significar para ETH) es juicio. `pasadas`: rendimiento de ETH en los 30 días siguientes a cada actualización, en USD y frente a BTC, desde el cierre del día anterior.
+- `agentes`: `embudo`, `registros`, `datos` y `proyecciones` son hechos; `vias` es juicio. No mezcles series de rastreadores distintos: cada uno filtra a su manera. Registros no son agentes activos.
+- `conducta`: teorías sobre el comportamiento del mercado. Es juicio.
+- Las estadísticas escritas en el HTML de `#correlaciones` y `#conducta` (días extremos, colas, inercia, mejores días) salen de Coin Metrics hasta el 31 de diciembre de 2026 y se recalculan una vez por año.
+- Las `{clave}` se calculan en el mapa `K`. Funcionan en el HTML fijo de `<main>` y en los textos de `modelos`, `optimistas`, `pesimistas`, `condiciones`, `conducta`, `mejoras`, `agentes.datos`, `agentes.vias` y `tendencias.q` (no en títulos). En `novedades` y `agenda` se verían literales. No las reemplaces por números.
 - Los textos de `DATA` se escapan: el HTML adentro no funciona.
 - `tendencias`: `h` es la historia (`['AAAA-MM', valor]`, un solo punto por mes) y su último punto es el dato que se muestra. `fav` indica si que suba ayuda (1) o perjudica (-1) al valor de ETH, o si tiene efectos opuestos (0). La variación se calcula sola contra el punto más cercano a doce meses antes.
 - Los textos no llevan escritas cifras que dependan del precio: usá claves como `{vreal}` (distancia al precio realizado), `{vmax}` (al máximo histórico) o `{comd}` (comisiones diarias). Las caídas anuales llevan el año («en 2026»).
@@ -44,9 +49,9 @@ Diseño: hermano de observatoriosingularidad.dev.ar y capitan.dev.ar. Bricolage 
 
 ## Hechos y juicios
 
-**Hechos: se actualizan sin pedir permiso**, con fecha y fuente: `base`, `tendencias` (valores y fuentes), `novedades`, `agenda`, `actualizado`, y cifras observadas que quedaron viejas dentro de los textos.
+**Hechos: se actualizan sin pedir permiso**, con fecha y fuente: `base`, `tendencias` (valores y fuentes), `mejoras` (fechas y contenido), `agentes` (datos), `novedades`, `agenda`, `actualizado`, y cifras observadas que quedaron viejas dentro de los textos.
 
-**Juicios: solo con aprobación del autor**: supuestos y rangos de los modelos, el signo `fav`, puntajes, razonamientos, críticas, argumentos, condiciones y lecturas. Si un dato los pone en duda, proponé qué cambiarías, por qué y con qué fuente. Lo aprobado se anota en `CAMBIOS.md`, lo más nuevo primero; no se muestra en la página.
+**Juicios: solo con aprobación del autor**: supuestos y rangos de los modelos, el signo `fav`, puntajes, razonamientos, críticas, argumentos, condiciones, teorías, efectos esperados y lecturas. Si un dato los pone en duda, proponé qué cambiarías, por qué y con qué fuente. Lo aprobado se anota en `CAMBIOS.md`, lo más nuevo primero; no se muestra en la página.
 
 ## Actualización semanal (lunes)
 
@@ -54,9 +59,10 @@ Diseño: hermano de observatoriosingularidad.dev.ar y capitan.dev.ar. Bricolage 
 2. Buscá datos y hechos de los últimos 7 días. Verificá las fechas de actualizaciones de la red en fuentes oficiales: ethereum.org, `ethereum/EIPs` y `ethereum/consensus-specs`.
 3. Abrí la página con conexión y copiá a `base` y a las tarjetas con `k` los valores en vivo. En las demás `tendencias`: con un dato nuevo de igual definición y unidad, agregá un punto a `h` (o reemplazá el del mismo mes) y actualizá `f`, `s`, `url` y, si cambió la historia, la lectura `q` en los dos niveles. Sin dato confiable, dejá el anterior con su fecha. No mezcles red principal con L2; si cambiás de fuente o dos difieren, decilo en `nota`.
 4. `novedades`: de 2 a 5 nuevas, la más reciente primero, máximo 8, sin repetir. `agenda`: solo fechas confirmadas, en hora argentina (`ap: 1` si es aproximada); sacá las pasadas. Las dos llevan texto para cada nivel cuando hay términos técnicos. Las fechas `f` de ambas van en formato ISO.
-5. Actualizá `actualizado` («D de mes de AAAA»).
-6. Revisá si se cumplió alguna señal (`p` en los argumentos, `h` en las condiciones) o si alguna tendencia cambió de dirección.
-7. Verificá, subí y terminá con un resumen: señales cumplidas y tendencias que giraron, qué cambió (antes, ahora y fuente), qué quedó sin dato nuevo y propuestas de juicio.
+5. `mejoras` y `agentes`: revisá el calendario en ethereum.org (`/roadmap/glamsterdam/`, `/roadmap/hegota/` y `/roadmap/security/quantum-resistance/`; si el sitio no abre, `public/content` del repositorio `ethereum/ethereum-org-website`). Cuando una actualización se activa, sacala de `mejoras`, y a los 30 días sumala a `pasadas`. Buscá datos nuevos de x402 y ERC-8004, siempre con la fecha y el método de quien los mide.
+6. Actualizá `actualizado` («D de mes de AAAA»).
+7. Revisá si se cumplió alguna señal (`p` en los argumentos, `h` en las condiciones) o si alguna tendencia cambió de dirección.
+8. Verificá, subí y terminá con un resumen: señales cumplidas y tendencias que giraron, qué cambió (antes, ahora y fuente), qué quedó sin dato nuevo y propuestas de juicio.
 
 Seguimiento: Glamsterdam se activa el 26 de enero de 2027. Reuní comisiones diarias en ETH desde el 27 de diciembre de 2026 y, con 30 días posteriores, compará antes y después.
 
