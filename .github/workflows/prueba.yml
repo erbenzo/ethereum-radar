@@ -1,0 +1,25 @@
+name: Prueba de la página
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pagina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # se instala fuera del repositorio: la página no tiene dependencias
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install playwright@1
+          npx playwright install --with-deps chromium
+      # sin datos en vivo: que una fuente externa caída no haga fallar la prueba
+      - run: node pruebas/pagina.js
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SIN_DATOS: 1

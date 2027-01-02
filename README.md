@@ -14,6 +14,8 @@ Publicado en https://ethereumradar.dev.ar con GitHub Pages. Todos los datos de l
 - Un texto puede ser igual para los dos niveles o llevar dos versiones: `['básico', 'especializado']`.
 - Los supuestos, los puntajes, los argumentos y las condiciones son juicios: se cambian solo con revisión humana y se anotan en `CAMBIOS.md`.
 
-La guía completa está en `CLAUDE.md`.
+Las estadísticas de los textos se pueden recalcular con `calculos/estadisticas.py`, y la página se prueba con `node pruebas/pagina.js`.
+
+La guía completa está en `CLAUDE.md`. Las tipografías de `fuentes/` tienen licencia SIL Open Font License 1.1.
 
 No es asesoramiento financiero.

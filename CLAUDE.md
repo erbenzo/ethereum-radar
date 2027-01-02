@@ -10,13 +10,16 @@ Observatorio semanal de valuación de Ethereum. Autor: Cachafaz. Público en htt
 
 ## Publicación
 
-GitHub Pages publica la rama `main` desde la raíz: **todo push a `main` sale en vivo**, y no hay compilación ni pruebas automáticas que frenen un error. El repositorio y todos sus archivos, incluido este, son públicos: no pongas claves, correos ni datos personales.
+GitHub Pages publica la rama `main` desde la raíz: **todo push a `main` sale en vivo**, y no hay compilación. En cada push, GitHub Actions ejecuta `pruebas/pagina.js` y avisa si algo falla, pero **no frena la publicación**: probá antes de subir. El repositorio y todos sus archivos, incluido este, son públicos: no pongas claves, correos ni datos personales.
 
 No toques `CNAME` (dominio) ni `.nojekyll`, salvo pedido expreso.
 
 ## Cómo está hecho
 
-Un solo `index.html` con HTML, CSS y JavaScript sin librerías; lo único externo son las tipografías de Google Fonts. No agregues dependencias ni herramientas de compilación.
+Un solo `index.html` con HTML, CSS y JavaScript sin librerías. Las tipografías están en `fuentes/`, con su licencia, para no pedirlas a Google. No agregues dependencias ni herramientas de compilación.
+
+- La etiqueta `Content-Security-Policy` solo deja consultar las cinco fuentes de datos: si sumás una, agregala a `connect-src`. Por esa política, las tipografías no cargan si abrís el archivo con `file://`; servilo por http.
+- `compartir.jpg` es la imagen de las redes. `calculos/estadisticas.py` recalcula las estadísticas del modelo 6, la inercia semanal, los días extremos y las comisiones.
 
 ### Dos niveles de lectura
 
@@ -30,15 +33,15 @@ El lector elige **básico** (divulgación, palabras de todos los días, sin jerg
 ### Datos
 
 - `const DATA` está entre los comentarios `DATOS: la actualización semanal edita solo este bloque` y `fin de los datos`. La actualización semanal no sale de ahí.
-- `DATA.base` alimenta los modelos con `calc` (`met`, `defi`, `seg`, `oro`, `real`), las calculadoras, el flippening y las cifras `{clave}`. Los modelos con `fijo: [mínimo, central, máximo]` **no** se recalculan. `sup` nombra los tres escenarios de cada modelo.
-- **Datos en vivo:** al entrar, el bloque «en vivo» (al final del script) consulta Binance (si falla, Coinbase), Coin Metrics Community y DefiLlama, reemplaza valores de `base`, tarjetas, trimestres y meses en memoria, y redibuja. Si una fuente falla o da un valor absurdo (más de 8 veces arriba o abajo del de respaldo), queda el de `DATA`. Las tarjetas con `k` son las que se actualizan solas y muestran las ventanas de 7, 20, 50 y 200 días; en comisiones, operaciones y usuarios se comparan promedios de 7 días y se muestra el de 30.
+- `DATA.base` alimenta los modelos con `calc` (`met`, `defi`, `seg`, `oro`, `real`), las calculadoras, el flippening y las cifras `{clave}`. Los modelos con `fijo: [mínimo, central, máximo]` **no** se recalculan, y llevan en `al` su fecha y el precio de ETH de ese momento. `sup` nombra los tres escenarios de cada modelo.
+- **Datos en vivo:** al entrar, el bloque «en vivo» (al final del script) consulta Binance (si falla, Coinbase), Coin Metrics Community y DefiLlama, reemplaza valores de `base`, tarjetas, trimestres y meses en memoria, y redibuja. Si una fuente falla o da un valor absurdo (más de 8 veces arriba o abajo del de respaldo), queda el de `DATA`. Las tarjetas con `k` son las que se actualizan solas y muestran las ventanas de 7, 20, 50 y 200 días; en operaciones y usuarios se comparan promedios de 7 días y se muestra el de 30. En comisiones se usa la **mediana**, también en la historia trimestral, porque pocos días de congestión inflan el promedio.
 - `DATA.base` y las tarjetas con `k` son el respaldo: una vez por semana, igualá ese respaldo a lo que muestra la página en vivo y cambiá `actualizado`. A mano se cargan `staking`, `rwa`, `onzas` y las tarjetas sin `k`.
 - Unidades de `base`: están en el comentario que la precede. `seguros` y `oro` se calculan (`estables + rwa`; `onza × onzas`).
 - `correl`: correlación de rendimientos diarios a 90 días, al cierre de cada trimestre (Pearson sobre logaritmos). Se recalcula en vivo a 30, 90 y 200 días y agrega los trimestres que falten, hasta unos 11 meses atrás: guardá los cerrados al menos dos veces por año. `acciones` se carga a mano.
 - `mejoras`: línea de tiempo de las actualizaciones de la red. `c`, `s`, `ok`, `n` y `x` son hechos; `v` (qué puede significar para ETH) es juicio. `pasadas`: rendimiento de ETH en los 30 días siguientes a cada actualización, en USD y frente a BTC, desde el cierre del día anterior.
 - `agentes`: `embudo`, `registros`, `datos` y `proyecciones` son hechos; `vias` es juicio. No mezcles series de rastreadores distintos: cada uno filtra a su manera. Registros no son agentes activos.
 - `conducta`: teorías sobre el comportamiento del mercado. Es juicio.
-- Las estadísticas escritas en el HTML de `#correlaciones` y `#conducta` (días extremos, colas, inercia, mejores días) salen de Coin Metrics hasta el 31 de diciembre de 2026 y se recalculan una vez por año.
+- Las estadísticas escritas en el HTML de `#correlaciones` y `#conducta` (días extremos, colas, inercia, mejores días) salen de Coin Metrics hasta el 31 de diciembre de 2026 y se recalculan una vez por año, igual que las del modelo 6. La inercia semanal depende del día de corte: informá el rango de los siete, no uno solo.
 - Las `{clave}` se calculan en el mapa `K`. Funcionan en el HTML fijo de `<main>` y en los textos de `modelos`, `optimistas`, `pesimistas`, `condiciones`, `conducta`, `mejoras`, `agentes.datos`, `agentes.vias` y `tendencias.q` (no en títulos). En `novedades` y `agenda` se verían literales. No las reemplaces por números.
 - Los textos de `DATA` se escapan: el HTML adentro no funciona.
 - `tendencias`: `h` es la historia (`['AAAA-MM', valor]`, un solo punto por mes) y su último punto es el dato que se muestra. `fav` indica si que suba ayuda (1) o perjudica (-1) al valor de ETH, o si tiene efectos opuestos (0). La variación se calcula sola contra el punto más cercano a doce meses antes.
@@ -64,33 +67,18 @@ Diseño: hermano de observatoriosingularidad.dev.ar y capitan.dev.ar. Bricolage 
 7. Revisá si se cumplió alguna señal (`p` en los argumentos, `h` en las condiciones) o si alguna tendencia cambió de dirección.
 8. Verificá, subí y terminá con un resumen: señales cumplidas y tendencias que giraron, qué cambió (antes, ahora y fuente), qué quedó sin dato nuevo y propuestas de juicio.
 
-Seguimiento: Glamsterdam se activa el 26 de enero de 2027. Reuní comisiones diarias en ETH desde el 27 de diciembre de 2026 y, con 30 días posteriores, compará antes y después.
+Seguimiento: Glamsterdam se activa el 26 de enero de 2027. Reuní comisiones diarias en ETH desde el 27 de diciembre de 2026 y, con 30 días posteriores, compará antes y después, con medianas.
 
 ## Verificar antes de subir
 
 Con Playwright instalado, desde la raíz del repositorio:
 
-La página pide datos a `data-api.binance.vision`, `api.exchange.coinbase.com`, `community-api.coinmetrics.io`, `api.llama.fi` y `stablecoins.llama.fi`. Para probarlos detrás de un proxy, pasale `proxy: {server: process.env.HTTPS_PROXY}` a `chromium.launch`. Probá también sin conexión: tiene que quedar el respaldo, sin errores.
+La página pide datos a `data-api.binance.vision`, `api.exchange.coinbase.com`, `community-api.coinmetrics.io`, `api.llama.fi` y `stablecoins.llama.fi`. La prueba usa `HTTPS_PROXY` si existe. Probá también sin datos en vivo: tiene que quedar el respaldo, sin errores.
 
 ```bash
-node - <<'JS'
-const {chromium} = require('playwright');
-(async () => {
-  const b = await chromium.launch();
-  for (const [w, h] of [[1366, 650], [390, 664]]) for (const nivel of ['basico', 'especializado']) {
-    const p = await b.newPage({viewport: {width: w, height: h}});
-    p.on('pageerror', (e) => { console.log('ERROR', e.message); process.exitCode = 1; });
-    await p.goto('file://' + process.cwd() + '/index.html?nivel=' + nivel);
-    await p.waitForTimeout(1000);
-    const r = await p.evaluate(() => ({ancho: document.documentElement.scrollWidth, portada: document.querySelector('.hero').offsetHeight,
-      rotos: document.querySelector('main').innerText.match(/\{\w+\}|undefined|NaN|\[object/g)}));
-    if (r.ancho > w || r.portada > h || r.rotos) process.exitCode = 1;
-    console.log(w, nivel, JSON.stringify(r));
-    await p.screenshot({path: `/tmp/radar-${w}-${nivel}.png`, fullPage: true});
-  }
-  await b.close();
-})();
-JS
+mkdir -p /tmp/capturas
+node pruebas/pagina.js /tmp/capturas              # con datos en vivo
+SIN_DATOS=1 node pruebas/pagina.js                # solo con el respaldo
 ```
 
 Tiene que dar `ancho` y `portada` iguales a la pantalla y `rotos: null`, en los dos niveles. Mirá las capturas, revisá que los modelos den cifras razonables y confirmá con `git diff` que solo cambió lo previsto. En una actualización semanal, solo `DATA`.
